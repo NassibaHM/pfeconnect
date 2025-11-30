@@ -1,0 +1,7 @@
+{
+  "name": "pfeconnect",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
