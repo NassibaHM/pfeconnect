@@ -1,0 +1,300 @@
+// ============================================
+// VARIABLES (Design System)
+// ============================================
+$primary: #4F46E5;
+$secondary: #EC4899;
+$background: #F8FAFC;
+$surface: #FFFFFF;
+$text: #1E293B;
+$text-light: #64748B;
+$danger: #EF4444;
+
+// ============================================
+// MENU MODERNE
+// ============================================
+.modern-menu {
+  --width: 280px;
+  
+  // Header du menu
+  .menu-toolbar {
+    --background: linear-gradient(135deg, #{$primary} 0%, #{$secondary} 100%);
+    --color: #{$surface};
+    --border-width: 0;
+    
+    ion-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+    }
+  }
+
+  // Contenu du menu
+  .menu-content {
+    --background: #{$background};
+  }
+}
+
+// ============================================
+// SECTION UTILISATEUR
+// ============================================
+.user-section {
+  background: $surface;
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #E2E8F0;
+  margin-bottom: 16px;
+}
+
+.user-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px -4px rgba(79, 70, 229, 0.4);
+
+  ion-icon {
+    font-size: 28px;
+    color: $surface;
+  }
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+
+  .user-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: $text;
+    margin: 0 0 4px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .user-role {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-light;
+    margin: 0;
+  }
+}
+
+// ============================================
+// LISTE DES ITEMS
+// ============================================
+.menu-list {
+  background: transparent;
+  padding: 0;
+}
+
+.menu-section {
+  padding: 0 12px 20px;
+
+  .section-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-light;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 12px 8px;
+  }
+}
+
+.menu-item {
+  --background: #{$surface};
+  --background-hover: #{$surface};
+  --background-activated: #{$surface};
+  --color: #{$text};
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --inner-padding-end: 12px;
+  --min-height: 48px;
+  
+  border-radius: 12px;
+  margin-bottom: 8px;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateX(4px);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &.ion-activated {
+    --background: linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(236, 72, 153, 0.08) 100%);
+  }
+
+  ion-label {
+    font-size: 15px;
+    font-weight: 500;
+    margin-left: 12px;
+  }
+}
+
+// Icônes colorées
+.item-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 20px;
+    color: $surface;
+  }
+
+  &.home-icon {
+    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  }
+
+  &.briefcase-icon {
+    background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  }
+
+  &.notif-icon {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  }
+
+  &.profile-icon {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  }
+
+  &.stats-icon {
+    background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
+  }
+
+  &.add-icon {
+    background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+  }
+
+  &.company-icon {
+    background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+  }
+
+  &.logout-icon {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  }
+}
+
+// ============================================
+// SECTION DÉCONNEXION
+// ============================================
+.logout-section {
+  padding: 16px 12px;
+  border-top: 1px solid #E2E8F0;
+  margin-top: auto;
+  background: $surface;
+}
+
+.logout-item {
+  --background: transparent;
+  --background-hover: rgba(239, 68, 68, 0.08);
+  --background-activated: rgba(239, 68, 68, 0.12);
+  --color: #{$danger};
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --inner-padding-end: 12px;
+  --min-height: 48px;
+  
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  ion-label {
+    font-size: 15px;
+    font-weight: 600;
+    margin-left: 12px;
+    color: $danger;
+  }
+}
+
+// ============================================
+// RESPONSIVE
+// ============================================
+@media (min-width: 768px) {
+  .modern-menu {
+    --width: 320px;
+  }
+
+  .user-section {
+    padding: 28px 24px;
+  }
+
+  .user-avatar {
+    width: 64px;
+    height: 64px;
+
+    ion-icon {
+      font-size: 32px;
+    }
+  }
+
+  .user-name {
+    font-size: 18px;
+  }
+
+  .menu-section {
+    padding: 0 16px 24px;
+  }
+
+  .menu-item {
+    --min-height: 52px;
+
+    ion-label {
+      font-size: 16px;
+    }
+  }
+
+  .item-icon {
+    width: 40px;
+    height: 40px;
+
+    ion-icon {
+      font-size: 22px;
+    }
+  }
+}
+
+// ============================================
+// ANIMATIONS
+// ============================================
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.menu-item {
+  animation: slideInLeft 0.3s ease-out;
+  
+  @for $i from 1 through 10 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.05}s;
+    }
+  }
+}

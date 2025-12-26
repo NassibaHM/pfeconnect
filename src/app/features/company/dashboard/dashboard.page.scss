@@ -1,0 +1,239 @@
+// ============================================
+// VARIABLES (Design System)
+// ============================================
+$primary: #4F46E5;
+$secondary: #EC4899;
+$background: #F8FAFC;
+$surface: #FFFFFF;
+$text: #1E293B;
+$text-light: #64748B;
+$success: #10B981;
+$danger: #EF4444;
+$warning: #F59E0B;
+
+ion-content {
+  --background: #{$background};
+}
+
+// ============================================
+// HEADER
+// ============================================
+.modern-toolbar {
+  --background: #{$background};
+  --color: #{$text};
+  --border-width: 0;
+  padding: 0 10px;
+
+  ion-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .header-btn {
+    --color: #{$primary};
+    --background: rgba(79, 70, 229, 0.1);
+    --border-radius: 12px;
+    margin-left: 8px;
+    width: 40px; height: 40px;
+  }
+}
+
+.dashboard-container {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+// ============================================
+// STATS CARDS (En haut)
+// ============================================
+.stats-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: $surface;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  .stat-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+
+    &.offers {
+      background: #EEF2FF; color: $primary;
+    }
+    &.candidates {
+      background: #ECFDF5; color: $success;
+    }
+  }
+
+  .stat-info {
+    h3 { font-size: 28px; font-weight: 700; color: $text; margin: 0; line-height: 1; }
+    p { font-size: 13px; color: $text-light; margin: 4px 0 0; font-weight: 500; }
+  }
+}
+
+// ============================================
+// ACCORDÉON DES OFFRES
+// ============================================
+.section-header {
+  margin-bottom: 16px;
+  h2 { font-size: 18px; font-weight: 700; color: $text; margin: 0; }
+}
+
+.modern-accordion {
+  background: transparent;
+}
+
+.job-accordion {
+  background: $surface;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  overflow: hidden; // Pour arrondir les coins
+  border: 1px solid rgba(0,0,0,0.02);
+
+  // Style de l'en-tête de l'accordéon (Fermé)
+  .accordion-header {
+    --background: #{$surface};
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --inner-padding-end: 0;
+    
+    .job-icon {
+      width: 40px; height: 40px;
+      background: #F1F5F9; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-right: 16px;
+      ion-icon { font-size: 20px; color: $text-light; }
+    }
+
+    .job-title { font-size: 15px; font-weight: 700; color: $text; margin: 0 0 4px; }
+    
+    .job-meta {
+      font-size: 12px; color: $text-light; display: flex; align-items: center; gap: 4px;
+      ion-icon { font-size: 14px; color: $primary; }
+      .separator { margin: 0 4px; color: #CBD5E1; }
+    }
+
+    .candidates-badge {
+      border-radius: 12px; padding: 6px 10px; font-size: 12px; font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+      
+      &.has-candidates { background: #EEF2FF; color: $primary; }
+      &.no-candidates { background: #F8FAFC; color: #94A3B8; }
+    }
+  }
+
+  // Contenu déplié
+  .accordion-content {
+    background: #F8FAFC; // Fond gris clair pour détacher les candidats
+    padding: 16px;
+    border-top: 1px solid #E2E8F0;
+  }
+}
+
+// ============================================
+// CARTES CANDIDATS (Dans l'accordéon)
+// ============================================
+.candidate-card {
+  background: $surface;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.02);
+
+  &:last-child { margin-bottom: 0; }
+
+  // Header Candidat
+  .candidate-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+
+    .candidate-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, $primary, $secondary);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 20px; margin-right: 12px;
+    }
+
+    .candidate-info {
+      flex: 1;
+      .candidate-name { font-size: 15px; font-weight: 700; color: $text; margin: 0; }
+      .candidate-date { font-size: 11px; color: $text-light; display: flex; align-items: center; gap: 4px; }
+    }
+
+    .status-badge {
+      font-size: 11px; padding: 4px 8px; border-radius: 8px;
+      &.status-new { background: #FEF3C7; color: #D97706; }
+      &.status-accepted { background: #DCFCE7; color: #16A34A; }
+      &.status-rejected { background: #FEE2E2; color: #EF4444; }
+    }
+  }
+
+  // Message
+  .candidate-message {
+    background: #F1F5F9;
+    padding: 12px; border-radius: 12px; margin-bottom: 16px;
+    .message-label { font-size: 11px; font-weight: 700; color: $text-light; margin: 0 0 4px; text-transform: uppercase; }
+    .message-content { font-size: 13px; color: $text; font-style: italic; line-height: 1.5; margin: 0; }
+  }
+
+  // Actions
+  .candidate-actions {
+    .cv-btn {
+      --border-radius: 12px; --border-color: #E2E8F0; --color: $text;
+      font-size: 13px; height: 40px; margin-bottom: 12px;
+      text-transform: none; font-weight: 600;
+    }
+
+    .action-buttons {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      
+      ion-button {
+        --border-radius: 12px; height: 40px; font-size: 13px; font-weight: 600; text-transform: none;
+        margin: 0;
+      }
+      .accept-btn { --background: #{$success}; --background-hover: darken($success, 5%); }
+      .reject-btn { --background: #{$danger}; --background-hover: darken($danger, 5%); }
+    }
+  }
+}
+
+// ============================================
+// ÉTATS VIDES
+// ============================================
+.no-candidates-state, .empty-state {
+  text-align: center; padding: 30px 0;
+  
+  ion-icon { font-size: 40px; color: #CBD5E1; margin-bottom: 10px; }
+  p { color: $text-light; font-size: 14px; }
+  h2 { font-size: 18px; font-weight: 700; color: $text; }
+  
+  .cta-btn {
+    margin-top: 20px;
+    --border-radius: 50px;
+    --background: #{$primary};
+    font-weight: 600;
+  }
+}
+
+.loading-state {
+  text-align: center; padding-top: 50px;
+  p { color: $text-light; margin-top: 10px; font-size: 14px; }
+}

@@ -1,0 +1,121 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="modern-toolbar">
+    
+    <!-- MENU BURGER -->
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary"></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>Mon Profil</ion-title>
+    
+    <!-- DECONNEXION -->
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()" color="medium">
+        <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="profile-container">
+    
+    <!-- DÉCORATION FOND -->
+    <div class="blob-bg"></div>
+
+    <!-- LOADING -->
+    <div *ngIf="loading" class="ion-text-center ion-padding-top">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <div *ngIf="!loading && company">
+      
+      <!-- BOUTON TOGGLE EDIT (Flottant à droite) -->
+      <div class="action-bar">
+        <ion-button fill="clear" size="small" (click)="toggleEdit()" class="edit-btn">
+          <ion-icon [name]="isEditing ? 'close-circle-outline' : 'create-outline'" slot="start"></ion-icon>
+          {{ isEditing ? 'Annuler' : 'Modifier le profil' }}
+        </ion-button>
+      </div>
+
+      <!-- EN-TÊTE (Avatar + Nom) -->
+      <div class="profile-header">
+        
+        <!-- AVATAR & MODIFICATION PHOTO -->
+        <div class="avatar-container">
+          <img [src]="previewUrl || company.logoUrl || 'https://ionicframework.com/docs/img/demos/avatar.svg'" class="company-logo" style="object-fit: cover;" />
+          
+          <!-- Bouton Caméra (Visible seulement en mode édition) -->
+          <div *ngIf="isEditing" class="camera-btn" (click)="logoInput.click()">
+            <ion-icon name="camera"></ion-icon>
+          </div>
+        </div>
+        
+        <!-- INPUT CACHÉ POUR LE FICHIER -->
+        <input type="file" accept="image/*" (change)="onLogoSelected($event)" hidden #logoInput />
+        
+        <!-- Mode Lecture : Affiche le Nom et le Site -->
+        <div *ngIf="!isEditing">
+          <h2>{{ company.name }}</h2>
+          <a *ngIf="company.website" [href]="company.website" target="_blank" class="website-link">
+            <ion-icon name="globe-outline"></ion-icon>
+            {{ company.website }}
+          </a>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- MODE LECTURE (Affichage propre) -->
+      <!-- ============================================ -->
+      <div *ngIf="!isEditing" class="fade-in">
+        <ion-card class="info-card">
+          <div class="section-title">
+            <ion-icon name="business"></ion-icon>
+            À propos de l'entreprise
+          </div>
+          
+          <p>{{ company.bio || "Aucune description renseignée pour le moment." }}</p>
+          
+          <div class="meta-info" *ngIf="company.createdAt">
+            <ion-icon name="calendar-outline"></ion-icon>
+            Membre depuis le {{ company.createdAt.toDate() | date:'dd/MM/yyyy' }}
+          </div>
+        </ion-card>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- MODE ÉDITION (Formulaire) -->
+      <!-- ============================================ -->
+      <div *ngIf="isEditing" class="fade-in">
+        
+        <ion-item lines="none" class="modern-input">
+          <ion-icon name="briefcase-outline" slot="start"></ion-icon>
+          <ion-input [(ngModel)]="editForm.name" placeholder="Nom de l'entreprise"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="modern-input">
+          <ion-icon name="globe-outline" slot="start"></ion-icon>
+          <ion-input [(ngModel)]="editForm.website" placeholder="Site Web (https://...)"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="modern-input modern-textarea">
+          <ion-icon name="document-text-outline" slot="start"></ion-icon>
+          <ion-textarea 
+            [(ngModel)]="editForm.bio" 
+            rows="6" 
+            placeholder="Décrivez votre activité, vos valeurs..."
+            autoGrow="true">
+          </ion-textarea>
+        </ion-item>
+
+        <ion-button expand="block" class="save-btn" (click)="saveProfile()">
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Enregistrer les modifications
+        </ion-button>
+
+      </div>
+
+    </div>
+  </div>
+</ion-content>

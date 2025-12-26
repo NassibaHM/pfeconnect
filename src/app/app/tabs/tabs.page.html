@@ -1,0 +1,126 @@
+
+<ion-menu contentId="main-content" menuId="main-menu" class="modern-menu">
+  
+  <!-- Header du menu -->
+  <ion-header>
+    <ion-toolbar class="menu-toolbar">
+      <ion-title>Menu</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="menu-content">
+    
+    <!-- Section Profil utilisateur -->
+    <div class="user-section">
+      <div class="user-avatar">
+        <ion-icon [name]="userRole === 'company' ? 'business' : 'person'"></ion-icon>
+      </div>
+      <div class="user-info">
+        <h3 class="user-name">{{ userRole === 'company' ? 'Entreprise' : 'Étudiant' }}</h3>
+        <p class="user-role">{{ userRole === 'company' ? 'Recruteur' : 'Candidat' }}</p>
+      </div>
+    </div>
+
+    <!-- Liste des items -->
+    <ion-list lines="none" class="menu-list">
+      
+      <!-- SECTION COMMUNE -->
+      <div class="menu-section">
+        <p class="section-label">Navigation</p>
+        
+        <ion-menu-toggle auto-hide="false">
+          <ion-item routerLink="/app/feed" routerDirection="root" detail="false" button class="menu-item">
+            <div class="item-icon home-icon" slot="start">
+              <ion-icon name="home"></ion-icon>
+            </div>
+            <ion-label>Offres (Feed)</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </div>
+
+      <!-- SECTION CANDIDAT -->
+      <div class="menu-section" *ngIf="userRole === 'candidate'">
+        <p class="section-label">Mon espace</p>
+        
+        <ion-menu-toggle auto-hide="false">
+          <ion-item routerLink="/app/applications" routerDirection="root" detail="false" button class="menu-item">
+            <div class="item-icon briefcase-icon" slot="start">
+              <ion-icon name="briefcase"></ion-icon>
+            </div>
+            <ion-label>Mes candidatures</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item routerLink="/app/notifications" routerDirection="root" detail="false" button class="menu-item">
+            <div class="item-icon notif-icon" slot="start">
+              <ion-icon name="notifications"></ion-icon>
+            </div>
+            <ion-label>Notifications</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item routerLink="/app/profile" routerDirection="root" detail="false" button class="menu-item">
+            <div class="item-icon profile-icon" slot="start">
+              <ion-icon name="person"></ion-icon>
+            </div>
+            <ion-label>Mon Profil</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </div>
+
+      <!-- SECTION ENTREPRISE -->
+      <div class="menu-section" *ngIf="userRole === 'company'">
+        <p class="section-label">Mon entreprise</p>
+        
+        <ion-menu-toggle auto-hide="false">
+          <ion-item routerLink="/app/company/dashboard" routerDirection="root" detail="false" button class="menu-item">
+            <div class="item-icon stats-icon" slot="start">
+              <ion-icon name="stats-chart"></ion-icon>
+            </div>
+            <ion-label>Tableau de bord</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item routerLink="/app/company/create-job" routerDirection="root" detail="false" button class="menu-item">
+            <div class="item-icon add-icon" slot="start">
+              <ion-icon name="add-circle"></ion-icon>
+            </div>
+            <ion-label>Publier une offre</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item routerLink="/app/company/profile" routerDirection="root" detail="false" button class="menu-item">
+            <div class="item-icon company-icon" slot="start">
+              <ion-icon name="business"></ion-icon>
+            </div>
+            <ion-label>Profil Entreprise</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </div>
+
+    </ion-list>
+
+    <!-- DÉCONNEXION (En bas) -->
+    <div class="logout-section">
+      <ion-menu-toggle auto-hide="false">
+        <ion-item (click)="logout()" button detail="false" class="logout-item">
+          <div class="item-icon logout-icon" slot="start">
+            <ion-icon name="log-out"></ion-icon>
+          </div>
+          <ion-label>Déconnexion</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+    </div>
+
+  </ion-content>
+</ion-menu>
+
+
+
+<div class="ion-page" id="main-content">
+  <ion-router-outlet></ion-router-outlet>
+</div>

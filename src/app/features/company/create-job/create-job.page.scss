@@ -1,0 +1,168 @@
+// ============================================
+// VARIABLES (Design System)
+// ============================================
+$primary: #4F46E5;
+$secondary: #EC4899;
+$background: #F8FAFC;
+$surface: #FFFFFF;
+$text: #1E293B;
+$text-light: #64748B;
+$input-bg: #F1F5F9;
+
+ion-content {
+  --background: #{$background};
+}
+
+// ============================================
+// HEADER
+// ============================================
+.modern-toolbar {
+  --background: #{$background}; // Fond fondu avec la page
+  --color: #{$text};
+  --border-width: 0;
+  padding: 0 10px;
+
+  ion-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: $text;
+  }
+
+  .back-btn {
+    --color: #{$text}; // Bouton retour sombre
+  }
+}
+
+// ============================================
+// FORMULAIRE
+// ============================================
+.job-form-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.form-section-card {
+  background: $surface;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0,0,0,0.02);
+  margin-bottom: 24px;
+}
+
+.form-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #E2E8F0;
+
+  ion-icon {
+    font-size: 24px;
+    color: $primary;
+    background: rgba($primary, 0.1);
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: $text;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+// ============================================
+// INPUTS & SELECTS
+// ============================================
+.modern-input {
+  --background: #{$input-bg};
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  --min-height: 56px;
+  margin-bottom: 16px;
+  border-radius: 12px; // Pour le border-radius extérieur
+
+  ion-label {
+    color: $text-light !important;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    transform: none !important; // Empêche l'animation flottante bizarre
+  }
+
+  ion-input, ion-select {
+    font-size: 15px;
+    color: $text;
+    --placeholder-color: #94A3B8;
+    --placeholder-opacity: 1;
+  }
+}
+
+// Zone de texte plus grande
+.modern-textarea-item {
+  @extend .modern-input;
+  --padding-top: 12px;
+  align-items: flex-start;
+
+  ion-textarea {
+    margin-top: 4px;
+  }
+}
+
+// ============================================
+// TOGGLE (Remote)
+// ============================================
+.modern-toggle {
+  @extend .modern-input;
+  display: flex;
+  align-items: center;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  
+  ion-label {
+    margin: 0; // Reset margin for toggle
+    font-size: 15px;
+    color: $text !important;
+  }
+
+  ion-toggle {
+    --track-background-checked: #{$primary};
+  }
+}
+
+// ============================================
+// BOUTON VALIDATION
+// ============================================
+.submit-btn {
+  --background: linear-gradient(135deg, #{$primary} 0%, #{$secondary} 100%);
+  --background-hover: linear-gradient(135deg, #4338CA 0%, #DB2777 100%);
+  --color: #{$surface};
+  --border-radius: 50px;
+  --box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  
+  height: 54px;
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: none;
+  letter-spacing: 0.5px;
+
+  ion-icon {
+    margin-right: 8px;
+    font-size: 20px;
+  }
+  
+  &:disabled {
+    opacity: 0.7;
+  }
+}

@@ -1,0 +1,74 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="modern-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/feed" class="back-btn"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ isEditing ? 'Modifier l\'offre' : 'Publier une offre' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <div class="job-form-container">
+    
+    <div class="form-section-card">
+      <div class="form-title-group">
+        <ion-icon name="briefcase-outline"></ion-icon>
+        <h3>Détails du poste</h3>
+      </div>
+
+      <!-- TITRE -->
+      <ion-item lines="none" class="modern-input">
+        <ion-label position="stacked">Titre du poste <span style="color:red">*</span></ion-label>
+        <ion-input [(ngModel)]="title" placeholder="Ex: Développeur Angular Junior"></ion-input>
+      </ion-item>
+
+      <!-- TYPE DE CONTRAT -->
+      <ion-item lines="none" class="modern-input">
+        <ion-label position="stacked">Type de contrat <span style="color:red">*</span></ion-label>
+        <ion-select [(ngModel)]="type" interface="popover" placeholder="Sélectionner le type">
+          <ion-select-option value="PFE">🎓 PFE</ion-select-option>
+          <ion-select-option value="Stage">💼 Stage</ion-select-option>
+          <ion-select-option value="CDI">🚀 CDI</ion-select-option>
+          <ion-select-option value="CDD">📄 CDD</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- LOCALISATION -->
+      <ion-item lines="none" class="modern-input">
+        <ion-label position="stacked">Localisation <span style="color:red">*</span></ion-label>
+        <ion-input [(ngModel)]="location" placeholder="Ex: Casablanca, Paris..."></ion-input>
+      </ion-item>
+
+      <!-- REMOTE (TOGGLE) -->
+      <ion-item lines="none" class="modern-toggle">
+        <ion-label>Télétravail possible ?</ion-label>
+        <ion-toggle [(ngModel)]="remote" slot="end" mode="ios"></ion-toggle>
+      </ion-item>
+
+      <!-- DESCRIPTION -->
+      <ion-item lines="none" class="modern-textarea-item">
+        <ion-label position="stacked">Description de l'offre <span style="color:red">*</span></ion-label>
+        <ion-textarea 
+          [(ngModel)]="description" 
+          rows="8" 
+          placeholder="Décrivez les missions, le profil recherché et les avantages..."
+          autoGrow="true">
+        </ion-textarea>
+      </ion-item>
+
+    </div>
+
+    <!-- BOUTON SUBMIT -->
+    <div class="ion-padding-top">
+      <ion-button expand="block" class="submit-btn" (click)="createOrUpdateJob()" [disabled]="loading">
+        <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+        <span *ngIf="!loading">
+          <ion-icon [name]="isEditing ? 'save-outline' : 'rocket-outline'"></ion-icon>
+          {{ isEditing ? 'Enregistrer les modifications' : 'Publier l\'annonce' }}
+        </span>
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,253 @@
+// ============================================
+// 1. VARIABLES (Indispensables)
+// ============================================
+$primary: #4F46E5;
+$secondary: #EC4899;
+$tertiary: #10B981;
+$warning: #F59E0B;
+$background: #F8FAFC;
+$surface: #FFFFFF;
+$text: #1E293B;
+$text-light: #64748B;
+$input-bg: #F1F5F9;
+
+ion-content {
+  --background: #{$background};
+}
+
+// ============================================
+// 2. HEADER & CONTAINER
+// ============================================
+.modern-toolbar {
+  --background: #{$background};
+  --color: #{$text};
+  --border-width: 0;
+  padding: 0 10px;
+
+  ion-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+}
+
+.profile-container {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  padding-bottom: 60px;
+}
+
+.blob-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 300px;
+  background: linear-gradient(180deg, rgba(79, 70, 229, 0.05) 0%, rgba(255,255,255,0) 100%);
+  pointer-events: none;
+  z-index: 0;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+}
+
+// ============================================
+// 3. MODE LECTURE (Identité, CV, Grid)
+// ============================================
+.profile-content {
+  position: relative;
+  z-index: 1;
+}
+
+.identity-card {
+  background: $surface;
+  border-radius: 24px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 10px 40px -10px rgba(0,0,0,0.06);
+  margin-bottom: 20px;
+
+  .avatar-wrapper {
+    width: 110px; height: 110px;
+    margin: 0 auto 16px;
+    padding: 4px;
+    background: white;
+    border: 2px solid rgba($primary, 0.1);
+    border-radius: 50%;
+    
+    img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  }
+
+  .identity-info {
+    h1 {
+      font-size: 22px; font-weight: 700; color: $text;
+      margin: 0 0 6px; font-family: 'Poppins', sans-serif;
+    }
+    .degree {
+      font-size: 15px; color: $primary; font-weight: 600;
+      margin: 0 0 16px;
+    }
+    .meta-row {
+      display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+      margin-bottom: 20px;
+      .meta-item {
+        display: flex; align-items: center; gap: 6px;
+        font-size: 13px; color: $text-light;
+        ion-icon { color: $text-light; font-size: 16px; }
+      }
+    }
+    .availability-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #ECFDF5; color: #059669;
+      padding: 8px 16px; border-radius: 50px;
+      font-size: 13px; font-weight: 600;
+      .dot {
+        width: 8px; height: 8px; background: #10B981;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+      }
+    }
+  }
+}
+
+.cv-action-card {
+  background: linear-gradient(135deg, $primary 0%, lighten($primary, 10%) 100%);
+  border-radius: 20px;
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 16px;
+  color: white;
+  box-shadow: 0 8px 25px -5px rgba($primary, 0.4);
+  margin-bottom: 24px;
+  cursor: pointer;
+  transition: transform 0.2s;
+
+  &:active { transform: scale(0.98); }
+
+  .icon-circle {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .text-content {
+    flex: 1;
+    h3 { font-size: 15px; font-weight: 700; margin: 0 0 2px; }
+    p { font-size: 12px; opacity: 0.9; margin: 0; }
+  }
+  .arrow-icon { font-size: 20px; opacity: 0.8; }
+  
+  &.disabled {
+    background: #E2E8F0; color: $text-light; box-shadow: none; pointer-events: none;
+    .icon-circle { background: rgba(0,0,0,0.05); color: $text-light; }
+  }
+}
+
+.info-grid {
+  display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px;
+  @media (min-width: 500px) { grid-template-columns: 1fr 1fr; }
+}
+
+.info-card {
+  background: $surface; border-radius: 20px; padding: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.02);
+
+  .card-title {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+    h3 { font-size: 15px; font-weight: 700; color: $text; margin: 0; }
+    ion-icon {
+      font-size: 18px; padding: 6px; border-radius: 8px;
+      &.icon-primary { background: #EEF2FF; color: $primary; }
+      &.icon-secondary { background: #FDF2F8; color: $secondary; }
+      &.icon-tertiary { background: #FFFBEB; color: $warning; }
+    }
+  }
+}
+
+.chips-cloud {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  .modern-chip {
+    font-size: 12px; font-weight: 600; color: $text;
+    background: #F1F5F9; padding: 8px 12px; border-radius: 8px;
+  }
+}
+
+.tags-list {
+  display: flex; flex-direction: column; gap: 10px;
+  .tag-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: $text; font-weight: 500;
+    ion-icon { font-size: 18px; }
+  }
+}
+
+.education-card {
+  margin-bottom: 20px;
+  .timeline-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    .year {
+      font-size: 14px; font-weight: 700; color: $primary;
+      background: #EEF2FF; padding: 6px 10px; border-radius: 10px;
+      min-width: 60px; text-align: center;
+    }
+    .timeline-content {
+      h4 { font-size: 15px; font-weight: 700; color: $text; margin: 0 0 4px; }
+      p { font-size: 13px; color: $text-light; margin: 0 0 8px; }
+      .level-badge {
+        font-size: 11px; font-weight: 600; color: $text-light;
+        background: #F1F5F9; padding: 4px 8px; border-radius: 6px; text-transform: uppercase;
+      }
+    }
+  }
+}
+
+// ============================================
+// 4. MODE ÉDITION
+// ============================================
+.edit-card {
+  background: $surface; border-radius: 24px; padding: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.form-title {
+  font-size: 20px; color: $text; font-weight: 700; margin-bottom: 20px;
+}
+
+.section-sub {
+  font-size: 16px; color: $primary; font-weight: 600; 
+  margin: 24px 0 12px; border-bottom: 2px solid #EEF2FF; padding-bottom: 6px;
+}
+
+.modern-input {
+  --background: #{$input-bg}; border-radius: 12px; margin-bottom: 12px;
+  --padding-start: 16px;
+  
+  ion-label { color: $text-light !important; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  ion-input, ion-select { font-size: 15px; color: $text; }
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.skills-editor {
+  .skill-adder { margin-bottom: 16px; }
+  .chips-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+}
+
+.form-actions {
+  margin-top: 30px;
+  .save-btn {
+    --border-radius: 50px; --background: #{$primary};
+    --box-shadow: 0 8px 20px rgba($primary, 0.3);
+    font-weight: 600; height: 50px;
+  }
+  .delete-btn { margin-top: 10px; font-size: 13px; }
+}
+
+// Animations
+.fade-in { animation: fadeIn 0.5s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.loading-state { margin-top: 100px; }

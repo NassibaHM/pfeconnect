@@ -1,0 +1,226 @@
+
+$primary: #4F46E5;
+$secondary: #EC4899;
+$background: #F8FAFC;
+$surface: #FFFFFF;
+$text: #1E293B;
+$text-light: #64748B;
+$success: #10B981;
+$warning: #F59E0B;
+$danger: #EF4444;
+
+ion-content {
+  --background: #{$background};
+}
+
+// ============================================
+// HEADER MODERNE
+// ============================================
+.modern-toolbar {
+  --background: #{$background};
+  --color: #{$text};
+  --border-width: 0;
+  padding: 0 10px;
+
+  ion-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+  .header-btn {
+    --color: #{$primary};
+    --background: rgba(79, 70, 229, 0.1);
+    --border-radius: 12px;
+    margin-left: 8px;
+    width: 40px; height: 40px;
+  }
+  
+  // Bouton menu à gauche
+  ion-menu-button {
+    --color: #{$surface};
+  }
+}
+
+.jobs-container {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+// ============================================
+// RECHERCHE & FILTRES
+// ============================================
+.search-section {
+  margin-bottom: 24px;
+}
+
+.modern-searchbar {
+  --background: #{$surface};
+  --box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  --border-radius: 16px;
+  --placeholder-color: #94A3B8;
+  --icon-color: #{$primary};
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+.filters-wrapper {
+  overflow-x: auto;
+  padding-bottom: 5px;
+  // Cache la scrollbar
+  &::-webkit-scrollbar { display: none; }
+}
+
+.modern-segment {
+  background: transparent;
+  
+  ion-segment-button {
+    --indicator-color: #{$primary};
+    --color: #{$text-light};
+    --color-checked: #{$primary};
+    --background: transparent;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    min-width: auto;
+    margin-right: 10px;
+    
+    // Style "Pill" personnalisé
+    &::part(indicator-background) {
+      border-radius: 20px;
+    }
+  }
+}
+
+// ============================================
+// LISTE DES JOBS
+// ============================================
+.jobs-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.job-card {
+  background: $surface;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.02);
+  transition: transform 0.2s ease;
+  position: relative;
+  overflow: hidden;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  // EN-TÊTE CARTE
+  .job-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+
+    .company-logo {
+      width: 48px; height: 48px;
+      background: #F1F5F9;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      
+      ion-icon { font-size: 24px; color: $text-light; }
+    }
+
+    .job-info {
+      flex: 1;
+      min-width: 0; // Pour que le text-overflow fonctionne
+      
+      .job-title {
+        font-size: 16px; font-weight: 700; color: $text;
+        margin: 0 0 4px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .company-name {
+        font-size: 13px; color: $text-light; margin: 0; font-weight: 500;
+      }
+    }
+  }
+
+  // BADGES
+  .job-badges {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 8px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+
+      &.badge-pfe { background: #EEF2FF; color: $primary; }
+      &.badge-stage { background: #FFFBEB; color: $warning; }
+      &.badge-cdi { background: #ECFDF5; color: $success; }
+      &.badge-cdd { background: #EFF6FF; color: #3B82F6; }
+      
+      &.badge-remote {
+        background: #F0FDF4; color: #15803D;
+        display: flex; align-items: center; gap: 4px;
+        ion-icon { font-size: 14px; }
+      }
+    }
+  }
+
+  // DESCRIPTION
+  .job-description {
+    font-size: 13px; color: #475569; line-height: 1.5;
+    margin: 0 0 16px 0;
+  }
+
+  // FOOTER
+  .job-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid #F1F5F9;
+    
+    .location, .date {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 12px; color: $text-light; font-weight: 500;
+      
+      ion-icon { font-size: 16px; color: $primary; }
+    }
+
+    .date { margin-left: 12px; }
+
+    // ACTIONS ENTREPRISE
+    .job-actions {
+      display: flex; gap: 4px; margin-left: auto; // Pousse à droite
+      
+      ion-button {
+        --padding-start: 8px; --padding-end: 8px;
+        height: 32px;
+        margin: 0;
+      }
+    }
+  }
+}
+
+// ============================================
+// ÉTAT VIDE
+// ============================================
+.empty-state {
+  text-align: center; padding: 60px 20px;
+  
+  .empty-icon {
+    width: 80px; height: 80px; background: #F1F5F9; border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    ion-icon { font-size: 40px; color: #CBD5E1; }
+  }
+  
+  h2 { font-size: 20px; font-weight: 700; color: $text; margin: 0 0 10px; }
+  p { font-size: 14px; color: $text-light; margin: 0 0 30px; max-width: 300px; margin-inline: auto; }
+
+  .cta-btn {
+    --border-radius: 50px; --background: $primary;
+    --box-shadow: 0 10px 20px rgba($primary, 0.3);
+    font-weight: 600;
+  }
+}

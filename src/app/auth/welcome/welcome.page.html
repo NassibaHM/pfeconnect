@@ -1,0 +1,68 @@
+<ion-content [fullscreen]="true">
+  <div class="welcome-container">
+    
+    <!-- 1. HERO SECTION -->
+    <div class="hero-section">
+      <!-- Cercles décoratifs en fond (solides, pas de blur) -->
+      <div class="blob-bg blob-primary"></div>
+      <div class="blob-bg blob-secondary"></div>
+      
+      <!-- Logo / Illustration -->
+      <div class="illustration-container">
+        <div class="icon-wrapper">
+          <ion-icon name="school"></ion-icon>
+        </div>
+      </div>
+
+      <h1 class="hero-title">
+        PFE <span class="highlight">Connect</span>
+      </h1>
+      <p class="subtitle">
+        Le pont direct entre talents étudiants et entreprises innovantes.
+      </p>
+    </div>
+
+    <!-- 2. FEATURES (Cartes modernes) -->
+    <div class="features-list">
+      <div class="feature-card">
+        <div class="icon-box primary">
+          <ion-icon name="school"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h3>Stages & PFE</h3>
+          <p>Trouvez le sujet idéal</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-box secondary">
+          <ion-icon name="business"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h3>Top Entreprises</h3>
+          <p>Recrutement simplifié</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. ACTIONS (Boutons CTA) -->
+    <div class="actions-section">
+      <ion-button 
+        expand="block" 
+        class="main-btn" 
+        (click)="goToRegister()">
+        S'inscrire 
+        <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        fill="clear" 
+        class="secondary-btn" 
+        (click)="goToLogin()">
+        J'ai déjà un compte
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

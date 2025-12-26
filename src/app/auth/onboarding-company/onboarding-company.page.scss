@@ -1,0 +1,130 @@
+// VARIABLES
+$primary: #4F46E5;
+$secondary: #EC4899;
+$bg-color: #F8FAFC;
+$card-bg: #FFFFFF;
+$input-bg: #F1F5F9;
+$text: #1E293B;
+$text-light: #64748B;
+
+ion-content {
+  --background: #{$bg-color};
+}
+
+ion-toolbar {
+  --background: #{$bg-color};
+}
+
+/* --- CONTAINER --- */
+.onboarding-container {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  padding-bottom: 40px;
+}
+
+/* --- DÉCORATION --- */
+.blob-bg {
+  position: absolute;
+  top: 0; right: 0;
+  width: 250px; height: 250px;
+  // Un dégradé un peu plus "Rose/Violet" pour distinguer l'entreprise
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, rgba(255,255,255,0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- INTRO --- */
+.welcome-header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 1;
+
+  .icon-box {
+    width: 60px; height: 60px;
+    background: #FDF2F8; // Fond rose pâle
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 30px;
+  }
+  h1 { font-size: 24px; font-weight: 700; color: $text; margin: 0 0 5px; font-family: 'Poppins', sans-serif; }
+  p { font-size: 14px; color: $text-light; margin: 0; }
+}
+
+/* --- CARTES --- */
+.section-card {
+  background: $card-bg;
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.02);
+  position: relative;
+  z-index: 1;
+
+  &.center-content { text-align: center; }
+}
+
+.section-title {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+  ion-icon { font-size: 22px; }
+  h3 { font-size: 16px; font-weight: 600; color: $text; margin: 0; }
+}
+
+/* --- LOGO UPLOAD --- */
+.avatar-wrapper {
+  position: relative; display: inline-block;
+  cursor: pointer;
+
+  .profile-img {
+    width: 100px; height: 100px; 
+    border-radius: 24px; /* Forme "Squircle" (Carré arrondi) pour les logos */
+    object-fit: cover;
+    border: 4px solid #F1F5F9;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+  
+  .camera-badge {
+    position: absolute; bottom: -5px; right: -5px;
+    background: $primary; color: white;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+}
+.helper-text { font-size: 12px; color: $text-light; margin-top: 10px; }
+
+/* --- INPUTS --- */
+.input-group { display: flex; flex-direction: column; gap: 12px; }
+
+.modern-input {
+  --background: #{$input-bg};
+  border-radius: 12px;
+  --min-height: 50px;
+  font-size: 14px;
+  
+  ion-icon { color: $text-light; margin-right: 8px; }
+
+  &.textarea-item {
+    --min-height: auto;
+    align-items: flex-start; 
+  }
+}
+
+/* --- BUTTON --- */
+.submit-btn {
+  margin-top: 20px;
+  --border-radius: 50px;
+  height: 52px;
+  font-weight: 600;
+  font-size: 16px;
+  --background: linear-gradient(135deg, #{$primary} 0%, #{$secondary} 100%);
+  --box-shadow: 0 10px 25px -5px rgba($primary, 0.4);
+  text-transform: none;
+  letter-spacing: 0.5px;
+}

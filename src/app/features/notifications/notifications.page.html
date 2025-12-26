@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar class="modern-toolbar">
+    
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary"></ion-menu-button>
+    </ion-buttons>
+    
+    <ion-title>Notifications</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="notifications-container">
+    
+    <!-- LOADING -->
+    <div *ngIf="loading" class="loading-state">
+      <ion-spinner name="crescent" class="modern-spinner"></ion-spinner>
+      <p>Chargement des notifications...</p>
+    </div>
+
+    <!-- LISTE DES NOTIFICATIONS -->
+    <div *ngIf="!loading && notifications.length > 0" class="notifications-list">
+      
+      <div class="list-header">
+        <h2>Centre de notifications</h2>
+        <p>{{ notifications.length }} notification{{ notifications.length > 1 ? 's' : '' }}</p>
+      </div>
+
+      <div *ngFor="let notif of notifications" class="notification-card" [routerLink]="notif.link">
+        <div class="notif-icon" [ngClass]="'notif-' + notif.type">
+          <ion-icon [name]="getIcon(notif.type)"></ion-icon>
+        </div>
+        <div class="notif-content">
+          <h3 class="notif-title">{{ notif.title }}</h3>
+          <p class="notif-message">{{ notif.message }}</p>
+          <div class="notif-footer">
+            <div class="notif-date">
+              <ion-icon name="time-outline"></ion-icon>
+              <span>{{ notif.date | date:'dd/MM/yyyy à HH:mm' }}</span>
+            </div>
+            <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÉTAT VIDE -->
+    <div *ngIf="!loading && notifications.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <ion-icon name="notifications-off-outline"></ion-icon>
+      </div>
+      <h2>Aucune notification</h2>
+      <p>Vous êtes à jour !</p>
+      <ion-button routerLink="/app/feed" class="cta-btn">
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        Retour au feed
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

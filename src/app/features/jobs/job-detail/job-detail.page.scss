@@ -1,0 +1,758 @@
+// ============================================
+// VARIABLES (Design System)
+// ============================================
+$primary: #4F46E5;
+$secondary: #EC4899;
+$background: #F8FAFC;
+$surface: #FFFFFF;
+$text: #1E293B;
+$text-light: #64748B;
+$input-bg: #F1F5F9;
+$success: #10B981;
+$warning: #F59E0B;
+$danger: #EF4444;
+
+// ============================================
+// HEADER
+// ============================================
+.modern-toolbar {
+  --background: #{$background};
+  --color: #{$text};
+  --border-width: 0;
+  padding: 0 10px;
+
+  ion-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .back-btn,
+  .delete-btn {
+    --color: #{$text};
+    
+    ion-icon {
+      font-size: 24px;
+    }
+  }
+}
+
+// ============================================
+// CONTAINER PRINCIPAL
+// ============================================
+.detail-container {
+  min-height: 100%;
+  background: $background;
+  padding: 0 0 40px 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+// ============================================
+// EN-TÊTE DE L'OFFRE
+// ============================================
+.job-header-section {
+  background: $surface;
+  padding: 32px 20px;
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
+  box-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.company-badge {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 8px 24px -6px rgba(79, 70, 229, 0.4);
+
+  ion-icon {
+    font-size: 40px;
+    color: $surface;
+  }
+}
+
+.job-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: $text;
+  margin: 0 0 16px 0;
+  line-height: 1.3;
+}
+
+.job-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+
+  ion-icon {
+    font-size: 16px;
+  }
+
+  &.tag-pfe {
+    background: #EEF2FF;
+    color: $primary;
+  }
+
+  &.tag-stage {
+    background: #FEF3C7;
+    color: #D97706;
+  }
+
+  &.tag-cdi,
+  &.tag-cdd {
+    background: #DCFCE7;
+    color: #16A34A;
+  }
+
+  &.tag-remote {
+    background: #D1FAE5;
+    color: #059669;
+  }
+}
+
+.job-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: $text-light;
+
+  ion-icon {
+    font-size: 20px;
+    color: $primary;
+  }
+}
+
+// ============================================
+// SECTIONS COMMUNES
+// ============================================
+.description-section,
+.candidate-section,
+.comments-section {
+  padding: 0 16px;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: $text;
+  margin: 0 0 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  ion-icon {
+    font-size: 22px;
+    color: $primary;
+  }
+}
+
+.description-text {
+  background: $surface;
+  border-radius: 20px;
+  padding: 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: $text;
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.06);
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+// ============================================
+// CARTES CANDIDATURE
+// ============================================
+.application-card {
+  background: $surface;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.08);
+  border: 2px solid transparent;
+
+  &.success-card {
+    border-color: rgba($success, 0.2);
+    background: linear-gradient(to bottom, rgba($success, 0.03), $surface);
+  }
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.status-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 24px;
+    color: $surface;
+  }
+
+  &.success {
+    background: linear-gradient(135deg, $success 0%, #059669 100%);
+  }
+
+  &.primary {
+    background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+  }
+}
+
+.card-header-text {
+  h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: $text;
+    margin: 0 0 4px 0;
+  }
+
+  .date-text {
+    font-size: 13px;
+    color: $text-light;
+    margin: 0;
+  }
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: $input-bg;
+  border-radius: 12px;
+
+  .label {
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-light;
+  }
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.status-new {
+    background: #FEF3C7;
+    color: #D97706;
+  }
+
+  &.status-reviewed {
+    background: #DBEAFE;
+    color: #2563EB;
+  }
+
+  &.status-accepted {
+    background: #DCFCE7;
+    color: #16A34A;
+  }
+
+  &.status-rejected {
+    background: #FEE2E2;
+    color: #DC2626;
+  }
+}
+
+.message-box {
+  background: $input-bg;
+  border-radius: 12px;
+  padding: 16px;
+
+  .message-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: $text-light;
+    margin: 0 0 8px 0;
+  }
+
+  .message-content {
+    font-size: 14px;
+    color: $text;
+    font-style: italic;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+// ============================================
+// FORMULAIRE
+// ============================================
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: $text;
+  margin-left: 4px;
+}
+
+.modern-textarea {
+  --background: #{$input-bg};
+  --color: #{$text};
+  --placeholder-color: #{$text-light};
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+
+  &.small {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --padding-top: 10px;
+    --padding-bottom: 10px;
+    font-size: 14px;
+  }
+}
+
+.file-input-wrapper {
+  input[type="file"] {
+    display: none;
+  }
+
+  .file-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: $input-bg;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    ion-icon {
+      font-size: 24px;
+      color: $primary;
+    }
+
+    span {
+      font-size: 14px;
+      color: $text;
+      font-weight: 500;
+    }
+  }
+}
+
+// ============================================
+// BOUTONS
+// ============================================
+.apply-btn,
+.cv-btn {
+  --border-radius: 50px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  
+  height: 54px;
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: none;
+  margin-top: 8px;
+}
+
+.apply-btn {
+  --background: linear-gradient(135deg, #{$primary} 0%, #{$secondary} 100%);
+  --background-hover: linear-gradient(135deg, #4338CA 0%, #DB2777 100%);
+  --color: #{$surface};
+  --box-shadow: 0 8px 24px -6px rgba(79, 70, 229, 0.4);
+
+  ion-spinner {
+    --color: #{$surface};
+  }
+}
+
+.cv-btn {
+  --border-color: #{$primary};
+  --color: #{$primary};
+}
+
+// ============================================
+// COMMENTAIRES
+// ============================================
+.comment-input-wrapper {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  align-items: flex-end;
+
+  ion-textarea {
+    flex: 1;
+  }
+
+  .send-btn {
+    --background: linear-gradient(135deg, #{$primary} 0%, #{$secondary} 100%);
+    --color: #{$surface};
+    --border-radius: 12px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    
+    width: 48px;
+    height: 48px;
+    margin: 0;
+
+    &.small {
+      width: 40px;
+      height: 40px;
+
+      ion-icon {
+        font-size: 18px;
+      }
+    }
+
+    ion-icon {
+      font-size: 20px;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.comment-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment-card {
+  display: flex;
+  gap: 12px;
+  background: $surface;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.06);
+}
+
+.comment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.comment-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  .user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: $text;
+  }
+
+  .comment-date {
+    font-size: 12px;
+    color: $text-light;
+  }
+}
+
+.comment-text {
+  font-size: 14px;
+  color: $text;
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: $text-light;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s ease;
+
+  ion-icon {
+    font-size: 16px;
+  }
+
+  &:active {
+    color: $primary;
+  }
+
+  &.report:active {
+    color: $danger;
+  }
+}
+
+// ============================================
+// RÉPONSES
+// ============================================
+.replies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-left: 20px;
+}
+
+.reply-card {
+  display: flex;
+  gap: 12px;
+  background: $input-bg;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.reply-indicator {
+  width: 3px;
+  background: linear-gradient(to bottom, $primary, $secondary);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.reply-content {
+  flex: 1;
+}
+
+.reply-form {
+  display: flex;
+  gap: 8px;
+  margin-left: 20px;
+  align-items: flex-end;
+
+  ion-textarea {
+    flex: 1;
+  }
+}
+
+// ============================================
+// ÉTATS SIGNALÉS
+// ============================================
+.reported-box {
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+
+  &.owner {
+    background: #FEF3C7;
+    border: 1px solid #F59E0B;
+
+    .reported-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #D97706;
+      margin-bottom: 8px;
+
+      ion-icon {
+        font-size: 18px;
+      }
+    }
+
+    .reported-content {
+      font-size: 14px;
+      color: $text;
+      font-style: italic;
+      margin: 0 0 12px 0;
+    }
+
+    .reported-actions {
+      display: flex;
+      gap: 8px;
+
+      .keep-btn {
+        --border-color: #16A34A;
+        --color: #16A34A;
+        flex: 1;
+      }
+
+      .delete-small-btn {
+        --border-color: #EF4444;
+        --color: #EF4444;
+        flex: 1;
+      }
+    }
+  }
+
+  &.hidden {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+
+    ion-icon {
+      font-size: 18px;
+      color: $text-light;
+    }
+
+    em {
+      font-size: 13px;
+      color: $text-light;
+    }
+
+    &.small {
+      padding: 8px 10px;
+
+      ion-icon {
+        font-size: 16px;
+      }
+
+      em {
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+// ============================================
+// RESPONSIVE
+// ============================================
+@media (min-width: 768px) {
+  .detail-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .job-header-section {
+    padding: 40px 32px;
+  }
+
+  .job-title {
+    font-size: 28px;
+  }
+
+  .job-info-row {
+    flex-direction: row;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .description-section,
+  .candidate-section,
+  .comments-section {
+    padding: 0 24px;
+  }
+
+  .application-card {
+    padding: 32px;
+  }
+
+  .comment-card {
+    padding: 20px;
+  }
+}
+
+// ============================================
+// PETITS ÉCRANS
+// ============================================
+@media (max-width: 374px) {
+  .job-header-section {
+    padding: 24px 16px;
+  }
+
+  .company-badge {
+    width: 64px;
+    height: 64px;
+
+    ion-icon {
+      font-size: 32px;
+    }
+  }
+
+  .job-title {
+    font-size: 20px;
+  }
+
+  .application-card {
+    padding: 20px;
+  }
+  .fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .comments-section {
+    background: #F8FAFC; /* Fond légèrement différent pour distinguer la zone */
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid #E2E8F0;
+  }
+}

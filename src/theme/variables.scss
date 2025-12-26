@@ -1,2 +1,12 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+:root {
+  /* Bleu Profond et Moderne */
+  --ion-color-primary: #3b82f6; /* Blue 500 */
+  --ion-color-primary-rgb: 59, 130, 246;
+  --ion-color-primary-contrast: #ffffff;
+  
+  /* Fond légèrement bleuté pour éviter le blanc triste */
+  --ion-background-color: #f8fafc; 
+  
+  /* Carte blanche pure */
+  --ion-card-background: #ffffff;
+}

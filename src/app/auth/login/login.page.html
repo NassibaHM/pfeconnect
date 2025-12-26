@@ -1,0 +1,78 @@
+<ion-content [fullscreen]="true">
+  <div class="auth-container">
+    
+    <div class="blob-bg blob-primary"></div>
+    <div class="blob-bg blob-secondary"></div>
+
+    <!-- En-tête avec Logo/Icône -->
+    <div class="auth-header">
+      <div class="icon-circle">
+        <ion-icon name="briefcase"></ion-icon>
+      </div>
+      <h1 class="auth-title">Bienvenue</h1>
+      <p class="auth-subtitle">Connectez-vous à votre compte</p>
+    </div>
+
+    <!-- Carte de connexion -->
+    <div class="auth-card">
+      <form (ngSubmit)="login()">
+        
+        <!-- Input Email -->
+        <div class="input-group">
+          <label class="input-label">Email</label>
+          <ion-item lines="none" class="custom-input">
+            <ion-icon name="mail-outline" slot="start"></ion-icon>
+            <ion-input 
+              type="email" 
+              placeholder="exemple@universite.tn" 
+              [(ngModel)]="email" 
+              name="email" 
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <!-- Input Password -->
+        <div class="input-group">
+          <label class="input-label">Mot de passe</label>
+          <ion-item lines="none" class="custom-input">
+            <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+            <ion-input 
+              type="password" 
+              placeholder="••••••••" 
+              [(ngModel)]="password" 
+              name="password" 
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <!-- Mot de passe oublié -->
+        <div class="forgot-password">
+          <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+        </div>
+
+        <!-- Bouton de connexion -->
+        <ion-button 
+          expand="block" 
+          type="submit" 
+          class="submit-btn" 
+          [disabled]="loading">
+          <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+          <span *ngIf="!loading">Se connecter</span>
+          <ion-icon name="arrow-forward" slot="end" *ngIf="!loading"></ion-icon>
+        </ion-button>
+
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="auth-footer">
+      <p class="footer-text">
+        Pas encore de compte ? 
+        <a routerLink="/register" class="register-link">Créer un compte</a>
+      </p>
+    </div>
+
+  </div>
+</ion-content>

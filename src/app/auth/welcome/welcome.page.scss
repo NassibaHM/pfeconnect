@@ -1,0 +1,292 @@
+// ============================================
+// VARIABLES (Design System)
+// ============================================
+$primary: #4F46E5;
+$secondary: #EC4899;
+$background: #F8FAFC;
+$surface: #FFFFFF;
+$text: #1E293B;
+$text-light: #64748B;
+$input-bg: #F1F5F9;
+
+// ============================================
+// CONTAINER PRINCIPAL
+// ============================================
+.welcome-container {
+  min-height: 100vh;
+  background: $background;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+}
+
+// ============================================
+// 1. HERO SECTION
+// ============================================
+.hero-section {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px 40px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+}
+
+// Blobs décoratifs (SANS backdrop-filter)
+.blob-bg {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  z-index: 0;
+  animation: float 8s ease-in-out infinite;
+}
+
+.blob-primary {
+  width: 280px;
+  height: 280px;
+  background: linear-gradient(135deg, $primary 0%, #6366F1 100%);
+  top: -80px;
+  right: -60px;
+  animation-delay: 0s;
+}
+
+.blob-secondary {
+  width: 220px;
+  height: 220px;
+  background: linear-gradient(135deg, $secondary 0%, #F472B6 100%);
+  bottom: 100px;
+  left: -40px;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+// Illustration / Icône principale
+.illustration-container {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 32px;
+}
+
+.icon-wrapper {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+  border-radius: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 60px -10px rgba(79, 70, 229, 0.4);
+  animation: pulse-icon 3s ease-in-out infinite;
+
+  ion-icon {
+    font-size: 64px;
+    color: $surface;
+  }
+}
+
+@keyframes pulse-icon {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 20px 60px -10px rgba(79, 70, 229, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 25px 70px -10px rgba(79, 70, 229, 0.5);
+  }
+}
+
+// Titre principal
+.hero-title {
+  position: relative;
+  z-index: 1;
+  font-size: 42px;
+  font-weight: 700;
+  color: $text;
+  text-align: center;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.5px;
+
+  .highlight {
+    background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+// Sous-titre
+.subtitle {
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  font-weight: 400;
+  color: $text-light;
+  text-align: center;
+  line-height: 1.6;
+  max-width: 320px;
+  margin: 0;
+}
+
+// ============================================
+// 2. FEATURES CARDS
+// ============================================
+.features-list {
+  padding: 24px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 1;
+}
+
+.feature-card {
+  background: $surface;
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  
+  ion-icon {
+    font-size: 28px;
+    color: $surface;
+  }
+
+  &.primary {
+    background: linear-gradient(135deg, $primary 0%, #6366F1 100%);
+  }
+
+  &.secondary {
+    background: linear-gradient(135deg, $secondary 0%, #F472B6 100%);
+  }
+}
+
+.text-box {
+  flex: 1;
+
+  h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: $text;
+    margin: 0 0 4px 0;
+  }
+
+  p {
+    font-size: 14px;
+    font-weight: 400;
+    color: $text-light;
+    margin: 0;
+  }
+}
+
+// ============================================
+// 3. ACTIONS (Boutons)
+// ============================================
+.actions-section {
+  padding: 0 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1;
+}
+
+// Bouton principal (CTA)
+.main-btn {
+  --background: linear-gradient(135deg, #{$primary} 0%, #{$secondary} 100%);
+  --background-hover: linear-gradient(135deg, #4338CA 0%, #DB2777 100%);
+  --background-activated: linear-gradient(135deg, #3730A3 0%, #BE185D 100%);
+  --color: #{$surface};
+  --border-radius: 50px;
+  --box-shadow: 0 10px 30px -5px rgba(79, 70, 229, 0.4);
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  
+  height: 56px;
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: none;
+  letter-spacing: 0.3px;
+  margin: 0;
+
+  ion-icon {
+    margin-left: 8px;
+    font-size: 20px;
+  }
+}
+
+// Bouton secondaire (Lien)
+.secondary-btn {
+  --color: #{$primary};
+  --color-hover: #{$secondary};
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  
+  height: 56px;
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: none;
+  margin: 0;
+}
+
+// ============================================
+// RESPONSIVE (Tablettes & Desktop)
+// ============================================
+@media (min-width: 768px) {
+  .welcome-container {
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .hero-section {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .features-list {
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .actions-section {
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-title {
+    font-size: 52px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+    max-width: 400px;
+  }
+}

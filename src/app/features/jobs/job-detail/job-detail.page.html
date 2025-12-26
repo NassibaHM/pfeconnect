@@ -1,0 +1,248 @@
+<ion-header>
+  <ion-toolbar class="modern-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/feed" class="back-btn"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Détail de l'offre</ion-title>
+    
+    <!-- BOUTON SUPPRIMER L'OFFRE (Propriétaire) -->
+    <ion-buttons slot="end" *ngIf="job && currentUserId === job.companyId">
+      <ion-button (click)="confirmDelete()" class="delete-btn">
+        <ion-icon name="trash-bin" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="detail-container" *ngIf="job">
+    
+    <!-- EN-TÊTE DE L'OFFRE -->
+    <div class="job-header-section">
+      <div class="company-badge">
+        <ion-icon name="briefcase-outline"></ion-icon>
+      </div>
+      
+      <div class="job-meta">
+        <h1 class="job-title">{{ job.title }}</h1>
+        
+        <div class="job-tags">
+          <span class="tag" [ngClass]="'tag-' + (job.type | lowercase)">{{ job.type }}</span>
+          <span class="tag tag-remote" *ngIf="job.remote">
+            <ion-icon name="wifi-outline"></ion-icon> Remote
+          </span>
+        </div>
+
+        <div class="job-info-row">
+          <div class="info-item"><ion-icon name="business-outline"></ion-icon> <span>{{ job.companyName }}</span></div>
+          <div class="info-item"><ion-icon name="location-outline"></ion-icon> <span>{{ job.location }}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="description-section">
+      <h2 class="section-title"><ion-icon name="document-text-outline"></ion-icon> Description</h2>
+      <p class="description-text">{{ job.description }}</p>
+    </div>
+
+    <!-- ZONE CANDIDAT -->
+    <div *ngIf="userRole === 'candidate'" class="candidate-section">
+      <!-- DÉJÀ POSTULÉ -->
+      <div *ngIf="myApplication" class="application-card success-card">
+        <div class="card-header">
+          <div class="status-icon success"><ion-icon name="checkmark-circle"></ion-icon></div>
+          <div class="card-header-text">
+            <h3>Candidature envoyée</h3>
+            <p class="date-text">Le {{ myApplication.submittedAt?.toDate() | date:'dd/MM/yyyy à HH:mm' }}</p>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="status-row">
+            <span class="label">Statut :</span>
+            <span class="status-badge" [ngClass]="'status-' + myApplication.status">
+              {{ myApplication.status === 'new' ? 'En attente' : myApplication.status }}
+            </span>
+          </div>
+          <div class="message-box" *ngIf="myApplication.message">
+            <p class="message-label">Votre message :</p>
+            <p class="message-content">"{{ myApplication.message }}"</p>
+          </div>
+          <ion-button expand="block" fill="outline" class="cv-btn" (click)="openMyCv()">
+            <ion-icon name="document-text-outline" slot="start"></ion-icon> Voir le CV envoyé
+          </ion-button>
+        </div>
+      </div>
+
+      <!-- PAS ENCORE POSTULÉ -->
+      <div *ngIf="!myApplication" class="application-card">
+        <div class="card-header">
+          <div class="status-icon primary"><ion-icon name="paper-plane-outline"></ion-icon></div>
+          <div class="card-header-text"><h3>Postuler à cette offre</h3></div>
+        </div>
+        <div class="card-content">
+          <div class="form-group">
+            <label class="form-label">Message (facultatif)</label>
+            <ion-textarea [(ngModel)]="message" class="modern-textarea" rows="3" placeholder="Bonjour..."></ion-textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Joindre un CV (PDF)</label>
+            <div class="file-input-wrapper">
+              <input type="file" accept=".pdf" (change)="onFileSelected($event)" id="file-input" />
+              <label for="file-input" class="file-label">
+                <ion-icon name="cloud-upload-outline"></ion-icon>
+                <span>{{ cvFile ? cvFile.name : 'Choisir un fichier' }}</span>
+              </label>
+            </div>
+          </div>
+          <ion-button expand="block" class="apply-btn" (click)="apply()" [disabled]="isApplying">
+            <ion-spinner *ngIf="isApplying" name="crescent"></ion-spinner>
+            <span *ngIf="!isApplying">Envoyer ma candidature</span>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION COMMENTAIRES -->
+    <div class="comments-section">
+      <div class="section-header-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 class="section-title" style="margin: 0;"><ion-icon name="chatbubbles-outline"></ion-icon> Questions</h2>
+        <ion-button fill="outline" shape="round" size="small" (click)="toggleComments()">
+          {{ showComments ? 'Masquer' : 'Voir (' + comments.length + ')' }}
+          <ion-icon [name]="showComments ? 'chevron-up' : 'chevron-down'" slot="end"></ion-icon>
+        </ion-button>
+      </div>
+
+      <div *ngIf="showComments" class="comments-content fade-in">
+        
+        <!-- SAISIE COMMENTAIRE -->
+        <div class="comment-input-wrapper">
+          <ion-textarea [(ngModel)]="newComment" class="modern-textarea" placeholder="Posez une question..." rows="1" autoGrow="true"></ion-textarea>
+          <ion-button class="send-btn" (click)="postComment()" [disabled]="!newComment.trim()">
+            <ion-icon name="send" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+
+        <div class="comments-list">
+          <div *ngIf="comments.length === 0" class="ion-text-center ion-padding text-medium">
+            <p><small>Aucune question pour le moment.</small></p>
+          </div>
+
+          <div *ngFor="let c of comments" class="comment-block">
+            <div class="comment-card">
+              <div class="comment-avatar">
+                <img [src]="c.userPhoto || 'https://ionicframework.com/docs/img/demos/avatar.svg'" style="object-fit: cover;" />
+              </div>
+              
+              <div class="comment-content">
+                <div class="comment-header">
+                  <span class="user-name">{{ c.userName }}</span>
+                  <span class="comment-date">{{ c.createdAt | date:'dd/MM HH:mm' }}</span>
+                </div>
+
+                <!-- MODE ÉDITION (SI C'EST MOI ET QUE JE MODIFIE) -->
+                <div *ngIf="editingCommentId === c.id" class="edit-mode-box">
+                  <ion-textarea [(ngModel)]="editContent" class="modern-textarea small" rows="2" autoGrow="true"></ion-textarea>
+                  <div class="edit-actions" style="display: flex; gap: 10px; margin-top: 8px;">
+                    <ion-button size="small" fill="solid" (click)="saveEdit(c)">Enregistrer</ion-button>
+                    <ion-button size="small" fill="outline" color="medium" (click)="cancelEdit()">Annuler</ion-button>
+                  </div>
+                </div>
+                
+                <!-- MODE LECTURE -->
+                <div *ngIf="editingCommentId !== c.id">
+                  <p *ngIf="!c.reported" class="comment-text">{{ c.content }}</p>
+
+                  <div *ngIf="c.reported && currentUserId === job.companyId" class="reported-box owner">
+                    <div class="reported-header"><ion-icon name="alert-circle"></ion-icon> <span>Signalé</span></div>
+                    <p class="reported-content">"{{ c.content }}"</p>
+                    <div class="reported-actions">
+                      <ion-button size="small" fill="outline" class="keep-btn" (click)="keepComment(c)">Garder</ion-button>
+                      <ion-button size="small" fill="outline" class="delete-small-btn" (click)="deleteComment(c)">Supprimer</ion-button>
+                    </div>
+                  </div>
+
+                  <div *ngIf="c.reported && currentUserId !== job.companyId" class="reported-box hidden">
+                    <ion-icon name="eye-off-outline"></ion-icon> <em>Contenu masqué</em>
+                  </div>
+
+                  <!-- BOUTONS D'ACTION COMMENTAIRE -->
+                  <div class="comment-actions">
+                    <!-- Bouton RÉPONDRE (Pour tout le monde) -->
+                    <button class="action-btn" (click)="toggleReplyForm(c.id!)">
+                      <ion-icon name="arrow-undo"></ion-icon> Répondre
+                    </button>
+                    
+                    <!-- Bouton MODIFIER (Visible SEULEMENT si je suis l'auteur du commentaire) -->
+                    <button 
+                      *ngIf="currentUserId === c.userId" 
+                      class="action-btn" 
+                      (click)="startEdit(c)" 
+                      style="color: var(--ion-color-primary);">
+                      <ion-icon name="create-outline"></ion-icon> Modifier
+                    </button>
+  
+                    <!-- Bouton SUPPRIMER (Visible si je suis l'auteur OU le propriétaire de l'offre) -->
+                    <button 
+                      *ngIf="currentUserId === c.userId || (job && currentUserId === job.companyId)" 
+                      class="action-btn" 
+                      (click)="confirmDeleteComment(c)" 
+                      style="color: var(--ion-color-danger);">
+                      <ion-icon name="trash-outline"></ion-icon> Supprimer
+                    </button>
+
+                    <!-- Bouton SIGNALER (Visible si je ne suis ni l'auteur, ni le propriétaire) -->
+                    <button 
+                      *ngIf="!c.reported && currentUserId !== c.userId && currentUserId !== job.companyId" 
+                      class="action-btn report" 
+                      (click)="reportComment(c.id!)">
+                      <ion-icon name="flag-outline"></ion-icon> Signaler
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RÉPONSES -->
+            <div class="replies-list" *ngIf="c.replies && c.replies.length > 0">
+              <div *ngFor="let r of c.replies" class="reply-card">
+                <div class="comment-avatar" style="width: 30px; height: 30px;">
+                   <img [src]="r.userPhoto || 'https://ionicframework.com/docs/img/demos/avatar.svg'" style="object-fit: cover;" />
+                </div>
+                <div class="reply-content">
+                  <div class="comment-header">
+                    <span class="user-name">{{ r.userName }}</span>
+                    <span class="comment-date">{{ r.createdAt | date:'dd/MM HH:mm' }}</span>
+                  </div>
+                  
+                  <p *ngIf="!r.reported" class="comment-text">{{ r.content }}</p>
+                  <div *ngIf="r.reported" class="reported-box hidden small"><ion-icon name="eye-off-outline"></ion-icon> <em>Réponse masquée</em></div>
+                  
+                  <!-- AJOUT DU BOUTON SUPPRIMER POUR LA RÉPONSE -->
+                  <div class="reply-actions" style="margin-top: 5px; text-align: right;">
+                     <button 
+                      *ngIf="currentUserId === r.userId || currentUserId === job.companyId" 
+                      style="background: none; border: none; color: var(--ion-color-danger); font-size: 11px; font-weight: 600; cursor: pointer;"
+                      (click)="confirmDeleteReply(c, r)">
+                      <ion-icon name="trash-outline"></ion-icon> Supprimer
+                    </button>
+                  </div>
+  
+                </div>
+              </div>
+            </div>
+
+            <!-- FORMULAIRE RÉPONSE -->
+            <div *ngIf="replyingToId === c.id" class="reply-form fade-in">
+              <ion-textarea [(ngModel)]="newReplyContent" class="modern-textarea small" placeholder="Votre réponse..." rows="1" autoGrow="true"></ion-textarea>
+              <ion-button class="send-btn small" (click)="sendReply(c)" [disabled]="!newReplyContent.trim()">
+                <ion-icon name="send"></ion-icon>
+              </ion-button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

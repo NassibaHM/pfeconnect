@@ -1,0 +1,82 @@
+<ion-header>
+  <ion-toolbar class="modern-toolbar">
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Mes Candidatures</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="applications-container">
+    
+    <!-- LOADING -->
+    <div *ngIf="loading" class="loading-state">
+      <ion-spinner name="crescent" class="modern-spinner"></ion-spinner>
+      <p>Chargement de vos candidatures...</p>
+    </div>
+
+    <!-- LISTE DES CANDIDATURES -->
+    <div *ngIf="!loading && applications.length > 0" class="applications-list">
+      
+      <div class="list-header">
+        <h2>Suivi de vos candidatures</h2>
+        <p>{{ applications.length }} candidature{{ applications.length > 1 ? 's' : '' }}</p>
+      </div>
+
+      <div *ngFor="let app of applications" class="application-card" [routerLink]="['/jobs', app.jobId]">
+        
+        <!-- Header de la carte -->
+        <div class="card-header">
+          <div class="job-icon">
+            <ion-icon name="briefcase-outline"></ion-icon>
+          </div>
+          
+          <div class="job-info">
+            <h3 class="job-title">{{ app.jobTitle }}</h3>
+            <p class="submission-date">
+              <ion-icon name="calendar-outline"></ion-icon>
+              {{ app.submittedAt?.toDate() | date:'dd/MM/yyyy' }}
+            </p>
+          </div>
+
+          <ion-badge class="status-badge" [ngClass]="'status-' + app.status">
+            {{ app.status === 'new' ? 'En attente' : app.status === 'accepted' ? 'Accepté' : app.status === 'rejected' ? 'Refusé' : app.status }}
+          </ion-badge>
+        </div>
+
+        <!-- Message (preview) -->
+        <div class="card-content" *ngIf="app.message">
+          <p class="message-label">Votre message :</p>
+          <p class="message-preview">"{{ app.message.length > 80 ? (app.message | slice:0:80) + '...' : app.message }}"</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer">
+          <div class="action-hint">
+            <ion-icon name="eye-outline"></ion-icon>
+            <span>Voir les détails</span>
+          </div>
+          <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ÉTAT VIDE -->
+    <div *ngIf="!loading && applications.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <ion-icon name="document-text-outline"></ion-icon>
+      </div>
+      
+      <h2>Aucune candidature</h2>
+      <p>Vous n'avez postulé à aucune offre pour le moment. Explorez les opportunités et postulez !</p>
+      
+      <ion-button routerLink="/app/feed" class="cta-btn">
+        <ion-icon name="search-outline" slot="start"></ion-icon>
+        Voir les offres
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

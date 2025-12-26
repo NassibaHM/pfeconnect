@@ -1,0 +1,191 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title color="dark">Mon Profil</ion-title>
+  </ion-toolbar>
+  <!-- Barre de progression -->
+  <div class="progress-container">
+    <div class="progress-bar" [style.width.%]="progressPercentage"></div>
+  </div>
+</ion-header>
+
+<ion-content>
+  <div class="onboarding-container">
+    
+    <!-- Décoration d'arrière-plan -->
+    <div class="blob-bg"></div>
+
+    <!-- 1. WELCOME -->
+    <div class="welcome-header">
+      <div class="icon-box">
+        <ion-icon name="sparkles" color="warning"></ion-icon>
+      </div>
+      <h1>Construisons votre carrière</h1>
+      <p>Complétez votre profil pour attirer les meilleures entreprises.</p>
+    </div>
+
+    <!-- 2. PHOTO -->
+    <div class="section-card center-content">
+      <div class="avatar-wrapper" (click)="photoInput.click()">
+        <img [src]="profilePhotoUrl" class="profile-img" />
+        <div class="camera-badge">
+          <ion-icon name="camera"></ion-icon>
+        </div>
+      </div>
+      <input type="file" accept="image/*" (change)="onPhotoSelected($event)" hidden #photoInput />
+      <p class="helper-text">Tapez pour changer la photo</p>
+    </div>
+
+    <!-- 3. INFOS PERSONNELLES -->
+    <div class="section-card">
+      <div class="section-title">
+        <ion-icon name="person" color="primary"></ion-icon>
+        <h3>À propos de vous</h3>
+      </div>
+
+      <div class="input-group">
+        <ion-item lines="none" class="modern-input">
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-input [(ngModel)]="fullName" placeholder="Nom complet *"></ion-input>
+        </ion-item>
+
+        <div class="grid-2">
+          <ion-item lines="none" class="modern-input">
+            <ion-icon name="location-outline" slot="start"></ion-icon>
+            <ion-input [(ngModel)]="city" placeholder="Ville"></ion-input>
+          </ion-item>
+          <ion-item lines="none" class="modern-input">
+            <ion-icon name="globe-outline" slot="start"></ion-icon>
+            <ion-input [(ngModel)]="country" placeholder="Pays"></ion-input>
+          </ion-item>
+        </div>
+
+        <ion-item lines="none" class="modern-input">
+          <ion-icon name="time-outline" slot="start"></ion-icon>
+          <ion-select [(ngModel)]="availability" placeholder="Disponibilité" interface="popover">
+            <ion-select-option value="immediate">Immédiate</ion-select-option>
+            <ion-select-option value="1-3">Dans 1 à 3 mois</ion-select-option>
+            <ion-select-option value="autre">Autre</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+    </div>
+
+    <!-- 4. PARCOURS ACADÉMIQUE -->
+    <div class="section-card">
+      <div class="section-title">
+        <ion-icon name="school" color="secondary"></ion-icon>
+        <h3>Formation</h3>
+      </div>
+
+      <div class="input-group">
+        <ion-item lines="none" class="modern-input">
+          <ion-icon name="business-outline" slot="start"></ion-icon>
+          <ion-input [(ngModel)]="school" placeholder="École / Université *"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="modern-input">
+          <ion-icon name="ribbon-outline" slot="start"></ion-icon>
+          <ion-select [(ngModel)]="degree" placeholder="Niveau d'étude *" interface="popover">
+            <ion-select-option>Licence</ion-select-option>
+            <ion-select-option>Master</ion-select-option>
+            <ion-select-option>Ingénieur</ion-select-option>
+            <ion-select-option>Doctorat</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="none" class="modern-input">
+          <ion-icon name="book-outline" slot="start"></ion-icon>
+          <ion-input [(ngModel)]="field" placeholder="Filière (ex: Informatique) *"></ion-input>
+        </ion-item>
+
+        <div class="grid-2">
+          <ion-item lines="none" class="modern-input">
+            <ion-icon name="today-outline" slot="start"></ion-icon>
+            <ion-input [(ngModel)]="currentYear" placeholder="Année actuelle"></ion-input>
+          </ion-item>
+          <ion-item lines="none" class="modern-input">
+            <ion-icon name="calendar-outline" slot="start"></ion-icon>
+            <ion-input [(ngModel)]="graduationYear" type="number" placeholder="Diplôme en"></ion-input>
+          </ion-item>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. COMPÉTENCES -->
+    <div class="section-card">
+      <div class="section-title">
+        <ion-icon name="code-slash" color="tertiary"></ion-icon>
+        <h3>Compétences</h3>
+      </div>
+
+      <div class="skill-input-area">
+        <ion-item lines="none" class="modern-input">
+          <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+          <ion-input 
+            [(ngModel)]="skillInput" 
+            placeholder="Ajouter (ex: Angular)" 
+            (keyup.enter)="addSkill()">
+          </ion-input>
+          <ion-button slot="end" fill="clear" (click)="addSkill()">
+            <ion-icon name="add" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+
+      <div class="skills-chips">
+        <div class="skill-tag" *ngFor="let skill of skills" (click)="removeSkill(skill)">
+          {{ skill.name }}
+          <ion-icon name="close-circle"></ion-icon>
+        </div>
+        <p *ngIf="skills.length === 0" class="empty-msg">Aucune compétence ajoutée</p>
+      </div>
+    </div>
+
+    <!-- 6. OPPORTUNITÉS -->
+    <div class="section-card">
+      <div class="section-title">
+        <ion-icon name="briefcase" color="warning"></ion-icon>
+        <h3>Je recherche</h3>
+      </div>
+
+      <div class="opportunities-grid">
+        <div 
+          class="opp-card" 
+          *ngFor="let type of opportunityTypes"
+          [class.active]="seeking.includes(type)"
+          (click)="toggleSeeking(type)">
+          <div class="check-icon">
+            <ion-icon name="checkmark-circle"></ion-icon>
+          </div>
+          <span class="opp-label">{{ type }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. CV UPLOAD -->
+    <div class="section-card">
+      <div class="section-title">
+        <ion-icon name="document-text" color="danger"></ion-icon>
+        <h3>Votre CV (PDF)</h3>
+      </div>
+
+      <input type="file" accept=".pdf" (change)="onCvSelected($event)" hidden #cvInput />
+      
+      <div class="cv-upload-zone" [class.has-file]="cvFile" (click)="cvInput.click()">
+        <ion-icon [name]="cvFile ? 'checkmark-circle' : 'cloud-upload-outline'"></ion-icon>
+        <p><strong>{{ cvFile ? cvFile.name : 'Cliquez pour uploader' }}</strong></p>
+        <small *ngIf="!cvFile">PDF uniquement (Max 5Mo)</small>
+      </div>
+    </div>
+
+    <!-- BOUTON FINAL -->
+    <div class="footer-action">
+      <ion-button expand="block" class="submit-btn" (click)="completeOnboarding()" [disabled]="loading">
+        <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+        <span *ngIf="!loading">Valider mon profil</span>
+        <ion-icon name="rocket" slot="end" *ngIf="!loading"></ion-icon>
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,81 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title color="dark">Profil Entreprise</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="onboarding-container">
+    
+    <!-- Décoration d'arrière-plan -->
+    <div class="blob-bg"></div>
+
+    <!-- 1. INTRO -->
+    <div class="welcome-header">
+      <div class="icon-box">
+        <ion-icon name="business" color="secondary"></ion-icon>
+      </div>
+      <h1>Votre Vitrine</h1>
+      <p>Créez une page attractive pour séduire les futurs talents.</p>
+    </div>
+
+    <!-- 2. LOGO UPLOAD -->
+    <div class="section-card center-content">
+      <div class="avatar-wrapper" (click)="logoInput.click()">
+        <!-- Image par défaut si vide -->
+        <img [src]="logoUrl" class="profile-img" />
+        <div class="camera-badge">
+          <ion-icon name="camera"></ion-icon>
+        </div>
+      </div>
+      <!-- Input caché pour le fichier -->
+      <input type="file" accept="image/*" (change)="onLogoSelected($event)" hidden #logoInput />
+      <p class="helper-text">Appuyez pour ajouter votre logo</p>
+    </div>
+
+    <!-- 3. INFORMATIONS -->
+    <div class="section-card">
+      <div class="section-title">
+        <ion-icon name="information-circle" color="primary"></ion-icon>
+        <h3>Détails de l'entreprise</h3>
+      </div>
+
+      <div class="input-group">
+        
+        <!-- Nom -->
+        <ion-item lines="none" class="modern-input">
+          <ion-icon name="briefcase-outline" slot="start"></ion-icon>
+          <ion-input [(ngModel)]="companyName" placeholder="Nom de l'entreprise *"></ion-input>
+        </ion-item>
+
+        <!-- Site Web -->
+        <ion-item lines="none" class="modern-input">
+          <ion-icon name="globe-outline" slot="start"></ion-icon>
+          <ion-input [(ngModel)]="website" placeholder="Site Web (ex: https://monsite.com)"></ion-input>
+        </ion-item>
+
+        <!-- Bio / Description -->
+        <ion-item lines="none" class="modern-input textarea-item">
+          <ion-icon name="document-text-outline" slot="start" style="margin-top: 12px;"></ion-icon>
+          <ion-textarea 
+            [(ngModel)]="bio" 
+            rows="5" 
+            placeholder="Décrivez votre activité, vos valeurs, votre culture... *"
+            autoGrow="true">
+          </ion-textarea>
+        </ion-item>
+
+      </div>
+    </div>
+
+    <!-- BOUTON FINAL -->
+    <div class="footer-action">
+      <ion-button expand="block" class="submit-btn" (click)="completeOnboarding()" [disabled]="loading">
+        <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+        <span *ngIf="!loading">Terminer la configuration</span>
+        <ion-icon name="checkmark-circle" slot="end" *ngIf="!loading"></ion-icon>
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

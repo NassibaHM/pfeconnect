@@ -1,0 +1,139 @@
+<ion-content>
+  <div class="auth-container">
+    
+    <div class="blob-bg blob-primary"></div>
+    <div class="blob-bg blob-secondary"></div>
+
+   
+
+    <!-- En-tête -->
+    <div class="auth-header">
+      <div class="icon-circle">
+        <ion-icon name="rocket"></ion-icon>
+      </div>
+      <h1 class="auth-title">Créer un compte</h1>
+      <p class="auth-subtitle">Rejoignez PFE Connect dès maintenant</p>
+    </div>
+
+    <!-- Carte d'inscription -->
+    <div class="auth-card">
+      <form (ngSubmit)="register()">
+        
+        <!-- Sélection du rôle (Cartes visuelles) -->
+        <div class="role-selection">
+          <p class="section-label">Je suis :</p>
+          <div class="role-cards">
+            
+            <!-- Carte Étudiant -->
+            <div 
+              class="role-card"
+              [class.active]="role === 'candidate'"
+              (click)="role = 'candidate'">
+              <div class="role-icon student">
+                <ion-icon name="school"></ion-icon>
+              </div>
+              <h3>Étudiant</h3>
+              <p>Cherche un stage/PFE</p>
+            </div>
+
+            <!-- Carte Entreprise -->
+            <div 
+              class="role-card"
+              [class.active]="role === 'company'"
+              (click)="role = 'company'">
+              <div class="role-icon company">
+                <ion-icon name="business"></ion-icon>
+              </div>
+              <h3>Entreprise</h3>
+              <p>Recrute des talents</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Input Nom -->
+        <div class="input-group">
+          <label class="input-label">
+            {{ role === 'candidate' ? 'Nom complet' : 'Nom du responsable' }}
+          </label>
+          <ion-item lines="none" class="custom-input">
+            <ion-icon name="person-outline" slot="start"></ion-icon>
+            <ion-input 
+              type="text" 
+              [placeholder]="role === 'candidate' ? 'Prénom et nom' : 'Votre nom'" 
+              [(ngModel)]="name" 
+              name="name" 
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <!-- Input Nom de l'entreprise (uniquement si role = company) -->
+        <div class="input-group" *ngIf="role === 'company'">
+          <label class="input-label">Nom de l'entreprise</label>
+          <ion-item lines="none" class="custom-input">
+            <ion-icon name="briefcase-outline" slot="start"></ion-icon>
+            <ion-input 
+              type="text" 
+              placeholder="Ex: TechCorp Tunisia" 
+              [(ngModel)]="companyName" 
+              name="companyName" 
+              [required]="role === 'company'">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <!-- Input Email -->
+        <div class="input-group">
+          <label class="input-label">Email</label>
+          <ion-item lines="none" class="custom-input">
+            <ion-icon name="mail-outline" slot="start"></ion-icon>
+            <ion-input 
+              type="email" 
+              [placeholder]="role === 'candidate' ? 'exemple@universite.tn' : 'contact@entreprise.com'" 
+              [(ngModel)]="email" 
+              name="email" 
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <!-- Input Password -->
+        <div class="input-group">
+          <label class="input-label">Mot de passe</label>
+          <ion-item lines="none" class="custom-input">
+            <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+            <ion-input 
+              type="password" 
+              placeholder="Minimum 6 caractères" 
+              [(ngModel)]="password" 
+              name="password" 
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <!-- Bouton d'inscription -->
+        <ion-button 
+          expand="block" 
+          type="submit" 
+          class="submit-btn" 
+          [disabled]="loading">
+          <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+          <span *ngIf="!loading">Créer mon compte</span>
+          <ion-icon name="arrow-forward" slot="end" *ngIf="!loading"></ion-icon>
+        </ion-button>
+
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="auth-footer">
+      <p class="footer-text">
+        Vous avez déjà un compte ? 
+        <a routerLink="/login" class="login-link">Se connecter</a>
+      </p>
+    </div>
+
+  </div>
+</ion-content>

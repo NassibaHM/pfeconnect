@@ -1,0 +1,171 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="modern-toolbar">
+    
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary"></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>Tableau de bord</ion-title>
+    
+    <!-- ACTIONS (Créer offre) -->
+    <ion-buttons slot="end">
+      <ion-button routerLink="/app/company/create-job" class="header-btn">
+        <ion-icon name="add-circle" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="dashboard-container">
+    
+    <!-- LOADING -->
+    <div *ngIf="loading" class="loading-state">
+      <ion-spinner name="crescent" class="modern-spinner"></ion-spinner>
+      <p>Chargement de vos offres...</p>
+    </div>
+
+    <!-- ÉTAT VIDE (Si aucune offre) -->
+    <div *ngIf="!loading && jobs.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <ion-icon name="briefcase-outline"></ion-icon>
+      </div>
+      
+      <h2>Aucune offre publiée</h2>
+      <p>Commencez par publier votre première offre pour attirer des candidats qualifiés.</p>
+      
+      <ion-button routerLink="/app/company/create-job" class="cta-btn">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Publier ma première offre
+      </ion-button>
+    </div>
+
+    <!-- STATS RAPIDES -->
+    <div *ngIf="!loading && jobs.length > 0" class="stats-section">
+      <div class="stat-card">
+        <div class="stat-icon offers">
+          <ion-icon name="briefcase"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ jobs.length }}</h3>
+          <p>Offre{{ jobs.length > 1 ? 's' : '' }} publiée{{ jobs.length > 1 ? 's' : '' }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon candidates">
+          <ion-icon name="people"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <h3>{{ getTotalCandidates() }}</h3>
+          <p>Candidat{{ getTotalCandidates() > 1 ? 's' : '' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LISTE DES OFFRES (Accordéon) -->
+    <div *ngIf="!loading && jobs.length > 0" class="jobs-accordion">
+      
+      <div class="section-header">
+        <h2>Vos offres & candidatures</h2>
+      </div>
+
+      <ion-accordion-group class="modern-accordion">
+        
+        <ion-accordion *ngFor="let job of jobs; let i = index" class="job-accordion">
+          
+          <!-- EN-TÊTE DE L'OFFRE  -->
+          <ion-item slot="header" class="accordion-header" lines="none">
+            <div class="job-icon" slot="start">
+              <ion-icon name="briefcase-outline"></ion-icon>
+            </div>
+            
+            <ion-label>
+              <h3 class="job-title">{{ job.title }}</h3>
+              <p class="job-meta">
+                <ion-icon name="calendar-outline"></ion-icon>
+                {{ job.createdAt?.toDate() | date:'dd/MM/yyyy' }}
+                <span class="separator">•</span>
+                <ion-icon name="location-outline"></ion-icon>
+                {{ job.location }}
+              </p>
+            </ion-label>
+            
+            <!-- Badge compteur candidats -->
+            <ion-badge class="candidates-badge" [ngClass]="job.applications.length > 0 ? 'has-candidates' : 'no-candidates'" slot="end">
+              <ion-icon name="people-outline"></ion-icon>
+              {{ job.applications.length }}
+            </ion-badge>
+          </ion-item>
+
+          <!-- CONTENU DÉPLIÉ (Candidats) -->
+          <div class="accordion-content" slot="content">
+            
+            <!-- Aucun candidat -->
+            <div *ngIf="job.applications.length === 0" class="no-candidates-state">
+              <ion-icon name="person-add-outline"></ion-icon>
+              <p>Aucun candidat pour le moment</p>
+            </div>
+
+            <!-- Liste des candidats -->
+            <div *ngIf="job.applications.length > 0" class="candidates-list">
+              
+              <div *ngFor="let app of job.applications; let j = index" class="candidate-card">
+                
+                <!-- Header du candidat -->
+                <div class="candidate-header">
+                  <div class="candidate-avatar">
+                    <ion-icon name="person"></ion-icon>
+                  </div>
+                  
+                  <div class="candidate-info">
+                    <h4 class="candidate-name">{{ app.candidateName }}</h4>
+                    <p class="candidate-date">
+                      <ion-icon name="time-outline"></ion-icon>
+                      {{ app.submittedAt?.toDate() | date:'dd/MM/yyyy à HH:mm' }}
+                    </p>
+                  </div>
+
+                  <ion-badge class="status-badge" [ngClass]="'status-' + app.status">
+                    {{ app.status === 'new' ? 'Nouveau' : app.status === 'accepted' ? 'Accepté' : app.status === 'rejected' ? 'Refusé' : app.status }}
+                  </ion-badge>
+                </div>
+
+                <!-- Message du candidat -->
+                <div class="candidate-message" *ngIf="app.message">
+                  <p class="message-label">Message de motivation :</p>
+                  <p class="message-content">"{{ app.message }}"</p>
+                </div>
+
+                <!-- Actions -->
+                <div class="candidate-actions">
+                  <ion-button expand="block" fill="outline" class="cv-btn" (click)="openCv(app.cvUrl)">
+                    <ion-icon name="document-text-outline" slot="start"></ion-icon>
+                    Voir le CV
+                  </ion-button>
+
+                  <div class="action-buttons" *ngIf="app.status === 'new'">
+                    <ion-button expand="block" class="accept-btn" (click)="updateStatus(app.id, 'accepted', i, j)">
+                      <ion-icon name="checkmark-circle" slot="start"></ion-icon>
+                      Accepter
+                    </ion-button>
+                    
+                    <ion-button expand="block" class="reject-btn" (click)="updateStatus(app.id, 'rejected', i, j)">
+                      <ion-icon name="close-circle" slot="start"></ion-icon>
+                      Refuser
+                    </ion-button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </ion-accordion>
+
+      </ion-accordion-group>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,314 @@
+// ============================================
+// VARIABLES (Design System)
+// ============================================
+$primary: #4F46E5;
+$secondary: #EC4899;
+$background: #F8FAFC;
+$surface: #FFFFFF;
+$text: #1E293B;
+$text-light: #64748B;
+$input-bg: #F1F5F9;
+
+// ============================================
+// CONTAINER PRINCIPAL
+// ============================================
+.auth-container {
+  min-height: 100vh;
+  background: $background;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+// ============================================
+// BLOBS DÉCORATIFS (Sans backdrop-filter)
+// ============================================
+.blob-bg {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.12;
+  z-index: 0;
+  animation: float 8s ease-in-out infinite;
+}
+
+.blob-primary {
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(135deg, $primary 0%, #6366F1 100%);
+  top: -100px;
+  right: -80px;
+  animation-delay: 0s;
+}
+
+.blob-secondary {
+  width: 250px;
+  height: 250px;
+  background: linear-gradient(135deg, $secondary 0%, #F472B6 100%);
+  bottom: -60px;
+  left: -70px;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-25px) scale(1.05);
+  }
+}
+
+// ============================================
+// EN-TÊTE
+// ============================================
+.auth-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 32px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.icon-circle {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  box-shadow: 0 15px 50px -10px rgba(79, 70, 229, 0.4);
+  animation: pulse-icon 3s ease-in-out infinite;
+
+  ion-icon {
+    font-size: 40px;
+    color: $surface;
+  }
+}
+
+@keyframes pulse-icon {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.auth-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: $text;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.auth-subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  color: $text-light;
+  margin: 0;
+}
+
+// ============================================
+// CARTE DE CONNEXION
+// ============================================
+.auth-card {
+  position: relative;
+  z-index: 1;
+  background: $surface;
+  border-radius: 24px;
+  padding: 32px 24px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+// ============================================
+// INPUTS
+// ============================================
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: $text;
+  margin-left: 4px;
+}
+
+.custom-input {
+  --background: #{$input-bg};
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  --min-height: 52px;
+  
+  border-radius: 12px;
+  transition: all 0.3s ease;
+
+  &.item-has-focus {
+    --background: #{$surface};
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  }
+
+  ion-icon {
+    font-size: 20px;
+    color: $text-light;
+    margin-right: 12px;
+  }
+
+  ion-input {
+    --color: #{$text};
+    --placeholder-color: #{$text-light};
+    --placeholder-opacity: 0.6;
+    font-size: 15px;
+    font-weight: 400;
+  }
+}
+
+// ============================================
+// MOT DE PASSE OUBLIÉ
+// ============================================
+.forgot-password {
+  text-align: right;
+  margin-top: -8px;
+}
+
+.forgot-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: $primary;
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  &:hover,
+  &:active {
+    color: $secondary;
+  }
+}
+
+// ============================================
+// BOUTON DE CONNEXION
+// ============================================
+.submit-btn {
+  --background: linear-gradient(135deg, #{$primary} 0%, #{$secondary} 100%);
+  --background-hover: linear-gradient(135deg, #4338CA 0%, #DB2777 100%);
+  --background-activated: linear-gradient(135deg, #3730A3 0%, #BE185D 100%);
+  --color: #{$surface};
+  --border-radius: 50px;
+  --box-shadow: 0 10px 30px -5px rgba(79, 70, 229, 0.4);
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  
+  height: 56px;
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: none;
+  letter-spacing: 0.3px;
+  margin-top: 8px;
+
+  ion-icon {
+    margin-left: 8px;
+    font-size: 20px;
+  }
+
+  ion-spinner {
+    --color: #{$surface};
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+// ============================================
+// FOOTER
+// ============================================
+.auth-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.footer-text {
+  font-size: 14px;
+  font-weight: 400;
+  color: $text-light;
+  margin: 0;
+}
+
+.register-link {
+  font-weight: 600;
+  color: $primary;
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  &:hover,
+  &:active {
+    color: $secondary;
+  }
+}
+
+// ============================================
+// RESPONSIVE (Tablettes & Desktop)
+// ============================================
+@media (min-width: 768px) {
+  .auth-container {
+    padding: 60px 40px;
+  }
+
+  .auth-header {
+    margin-bottom: 40px;
+  }
+
+  .auth-title {
+    font-size: 38px;
+  }
+
+  .auth-subtitle {
+    font-size: 16px;
+  }
+
+  .auth-card {
+    padding: 40px 32px;
+  }
+}
+
+// ============================================
+// PETITS ÉCRANS (< 375px)
+// ============================================
+@media (max-width: 374px) {
+  .auth-container {
+    padding: 24px 16px;
+  }
+
+  .auth-card {
+    padding: 24px 20px;
+  }
+
+  .auth-title {
+    font-size: 28px;
+  }
+}

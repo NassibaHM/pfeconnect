@@ -1,0 +1,147 @@
+<ion-header>
+  <ion-toolbar class="modern-toolbar">
+    
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary"></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>PFE & Offres</ion-title>
+    
+  
+    <ion-buttons slot="end" *ngIf="isLoggedIn && currentRole === 'company'">
+      <ion-button routerLink="/app/company/create-job" class="header-btn">
+        <ion-icon name="add-circle"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+    
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Refresher -->
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="jobs-container">
+    
+    <!-- Section de recherche et filtres -->
+    <div class="search-section">
+      
+      <!-- Searchbar moderne -->
+      <div class="search-wrapper">
+        <ion-searchbar 
+          [(ngModel)]="searchTerm" 
+          (ionInput)="filterJobs()" 
+          placeholder="Rechercher une offre, entreprise..."
+          class="modern-searchbar">
+        </ion-searchbar>
+      </div>
+
+      <div class="filters-wrapper">
+        <ion-segment 
+          [(ngModel)]="typeFilter" 
+          (ionChange)="filterJobs()" 
+          class="modern-segment"
+          scrollable="true">
+          <ion-segment-button value="all">
+            <ion-label>Tous</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="PFE">
+            <ion-label>PFE</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="Stage">
+            <ion-label>Stage</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="CDI">
+            <ion-label>CDI/CDD</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+
+    </div>
+
+    <!-- Liste des jobs -->
+    <div class="jobs-grid" *ngIf="filteredJobs.length > 0">
+      
+      <div 
+        *ngFor="let job of filteredJobs" 
+        class="job-card"
+        (click)="viewJobDetail(job.id!)">
+        
+        <!-- En-tête de la carte -->
+        <div class="job-header">
+          <div class="company-logo">
+            <ion-icon name="briefcase-outline"></ion-icon>
+          </div>
+          <div class="job-info">
+            <h3 class="job-title">{{ job.title }}</h3>
+            <p class="company-name">{{ job.companyName }}</p>
+          </div>
+        </div>
+
+        <!-- Badges -->
+        <div class="job-badges">
+          <span class="badge" [ngClass]="getBadgeClass(job.type)">
+            {{ job.type }}
+          </span>
+          <span class="badge badge-remote" *ngIf="job.remote">
+            <ion-icon name="wifi-outline"></ion-icon>
+            Remote
+          </span>
+        </div>
+
+        <!-- Description -->
+        <p class="job-description">
+          {{ job.description | slice:0:120 }}...
+        </p>
+
+        <!-- Footer -->
+       <div class="job-footer">
+        <div class="location">
+          <ion-icon name="location-outline"></ion-icon>
+          <span>{{ job.location }}</span>
+        </div>
+        <div class="date">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>{{ job.createdAt?.toDate() | date:'dd MMM' }}</span>
+        </div>
+
+      
+        <div class="job-actions" *ngIf="currentRole === 'company' && currentUserId === job.companyId">
+          
+          <!-- Bouton Modifier -->
+          <ion-button fill="clear" size="small" (click)="editJob(job, $event)">
+            <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+          
+          <!-- Bouton Supprimer -->
+          <ion-button fill="clear" size="small" color="danger" (click)="confirmDeleteJob(job.id, $event)">
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+          
+        </div>
+      </div>
+
+      </div>
+    </div>
+
+    <!-- État vide -->
+    <div *ngIf="filteredJobs.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <ion-icon name="briefcase-outline"></ion-icon>
+      </div>
+      <h2>Aucune offre disponible</h2>
+      <p>Il n'y a pas encore d'offres correspondant à vos critères</p>
+      <ion-button 
+        *ngIf="currentRole === 'company'" 
+        routerLink="/app/company/create-job"
+        class="cta-btn">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Publier une offre
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

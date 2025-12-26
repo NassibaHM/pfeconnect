@@ -1,0 +1,443 @@
+// ============================================
+// VARIABLES (Design System)
+// ============================================
+$primary: #4F46E5;
+$secondary: #EC4899;
+$background: #F8FAFC;
+$surface: #FFFFFF;
+$text: #1E293B;
+$text-light: #64748B;
+$input-bg: #F1F5F9;
+$success: #10B981;
+$warning: #F59E0B;
+$info: #3B82F6;
+
+
+
+
+.user-section {
+  background: $surface;
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #E2E8F0;
+  margin-bottom: 16px;
+}
+
+.user-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px -4px rgba(79, 70, 229, 0.4);
+
+  ion-icon {
+    font-size: 28px;
+    color: $surface;
+  }
+}
+
+.user-info {
+  flex: 1;
+
+  .user-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: $text;
+    margin: 0 0 4px 0;
+  }
+
+  .user-role {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-light;
+    margin: 0;
+  }
+}
+
+
+
+
+.item-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 20px;
+    color: $surface;
+  }
+
+  &.home-icon {
+    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  }
+
+  &.briefcase-icon {
+    background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  }
+
+  &.notif-icon {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  }
+
+  &.profile-icon {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  }
+
+  &.logout-icon {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  }
+}
+
+.logout-section {
+  padding: 16px 12px;
+  border-top: 1px solid #E2E8F0;
+  margin-top: auto;
+  background: $surface;
+}
+
+.logout-item {
+  --background: transparent;
+  --color: #EF4444;
+  --padding-start: 12px;
+  --min-height: 48px;
+  
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+
+  ion-label {
+    font-size: 15px;
+    font-weight: 600;
+    margin-left: 12px;
+    color: #EF4444;
+  }
+}
+
+// ============================================
+// HEADER
+// ============================================
+.modern-toolbar {
+  --background: #{$background};
+  --color: #{$text};
+  --border-width: 0;
+  padding: 0 10px;
+
+  ion-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+  .header-btn {
+    --color: #{$primary};
+    --background: rgba(79, 70, 229, 0.1);
+    --border-radius: 12px;
+    margin-left: 8px;
+    width: 40px; height: 40px;
+  }
+  
+  // Bouton menu à gauche
+  ion-menu-button {
+    --color: #{$surface};
+  }
+}
+// ============================================
+// CONTAINER PRINCIPAL
+// ============================================
+.notifications-container {
+  min-height: 100%;
+  background: $background;
+  padding: 0 0 24px 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+// ============================================
+// ÉTAT CHARGEMENT
+// ============================================
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  text-align: center;
+
+  .modern-spinner {
+    width: 48px;
+    height: 48px;
+    --color: #{$primary};
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 15px;
+    color: $text-light;
+    margin: 0;
+  }
+}
+
+// ============================================
+// EN-TÊTE DE LA LISTE
+// ============================================
+.list-header {
+  background: $surface;
+  padding: 24px 20px;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: $text;
+    margin: 0 0 4px 0;
+  }
+
+  p {
+    font-size: 14px;
+    color: $text-light;
+    margin: 0;
+  }
+}
+
+// ============================================
+// LISTE DES NOTIFICATIONS
+// ============================================
+.notifications-list {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notification-card {
+  background: $surface;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+  display: flex;
+  gap: 12px;
+
+  &:active {
+    transform: scale(0.98);
+    border-color: $primary;
+  }
+}
+
+// Icône de type
+.notif-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 24px;
+    color: $surface;
+  }
+
+  &.notif-job {
+    background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+  }
+
+  &.notif-reply {
+    background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  }
+
+  &.notif-info {
+    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  }
+}
+
+// Contenu de la notification
+.notif-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notif-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: $text;
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+.notif-message {
+  font-size: 14px;
+  color: $text-light;
+  line-height: 1.5;
+  margin: 0 0 12px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.notif-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.notif-date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: $text-light;
+
+  ion-icon {
+    font-size: 16px;
+  }
+}
+
+.arrow-icon {
+  font-size: 20px;
+  color: $text-light;
+}
+
+// ============================================
+// ÉTAT VIDE
+// ============================================
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 100px;
+  height: 100px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+
+  ion-icon {
+    font-size: 48px;
+    color: $primary;
+  }
+}
+
+.empty-state h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: $text;
+  margin: 0 0 8px 0;
+}
+
+.empty-state p {
+  font-size: 15px;
+  font-weight: 400;
+  color: $text-light;
+  margin: 0 0 24px 0;
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.cta-btn {
+  --background: linear-gradient(135deg, #{$primary} 0%, #{$secondary} 100%);
+  --color: #{$surface};
+  --border-radius: 50px;
+  --box-shadow: 0 10px 30px -5px rgba(79, 70, 229, 0.4);
+  --padding-start: 24px;
+  --padding-end: 24px;
+  
+  height: 50px;
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: none;
+}
+
+// ============================================
+// RESPONSIVE
+// ============================================
+@media (min-width: 768px) {
+  
+
+  .notifications-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .list-header {
+    padding: 28px 24px;
+    
+    h2 {
+      font-size: 22px;
+    }
+  }
+
+  .notifications-list {
+    padding: 0 24px;
+    gap: 16px;
+  }
+
+  .notification-card {
+    padding: 20px;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.12);
+      border-color: rgba($primary, 0.2);
+    }
+  }
+
+  .notif-title {
+    font-size: 17px;
+  }
+
+  .empty-state {
+    padding: 120px 40px;
+  }
+}
+
+// ============================================
+// ANIMATIONS
+// ============================================
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notification-card {
+  animation: slideIn 0.3s ease-out;
+  
+  @for $i from 1 through 20 {
+    &:nth-child(#{$i + 1}) {
+      animation-delay: #{$i * 0.05}s;
+    }
+  }
+}
